@@ -1,0 +1,202 @@
+/* ===============================
+   QUIZ PAGE STYLES
+================================= */
+
+.quiz-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* ===============================
+   LANGUAGE SELECTOR
+================================= */
+.language-select {
+  padding: 8px 12px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f8f8f8;
+  transition: all 0.3s;
+}
+
+.language-select:hover {
+  background: #e6f4ea;
+  border-color: #4caf50;
+}
+
+/* ===============================
+   QUESTION NUMBER NAVIGATION
+================================= */
+.question-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 6px;
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ddd;
+  color: #333;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  background-color: #bbb;
+}
+
+.nav-btn.active {
+  background-color: #4caf50;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ===============================
+   QUESTION CARD
+================================= */
+.question-card {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: all 0.3s ease-in-out;
+}
+
+.question-card h3 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* ===============================
+   OPTIONS STYLING
+================================= */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.option:hover {
+  background-color: #f3f3f3;
+}
+
+.option.selected {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+/* ✅ Correct, ❌ Wrong, and Correct Answer Styles */
+.option.correct {
+  background-color: #4caf50;
+  color: white;
+  border-color: #4caf50;
+}
+
+.option.wrong {
+  background-color: #f44336;
+  color: white;
+  border-color: #f44336;
+}
+
+.option.correct-answer {
+  background-color: #8bc34a;
+  color: white;
+  border-color: #8bc34a;
+}
+
+/* ===============================
+   CONTROL BUTTONS (Prev, Next, Submit)
+================================= */
+.controls {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.controls button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Default Buttons */
+.controls button:not(:disabled) {
+  background-color: #4caf50;
+  color: white;
+}
+
+.controls button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Special Buttons */
+.submit-btn {
+  background-color: #2196f3 !important;
+}
+
+.submit-btn:hover {
+  background-color: #1976d2 !important;
+}
+
+.final-submit-btn {
+  background-color: #9c27b0 !important;
+}
+
+.final-submit-btn:hover {
+  background-color: #7b1fa2 !important;
+}
+
+/* ===============================
+   ERROR & LOADING STATES
+================================= */
+.error {
+  color: #f44336;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.loading {
+  text-align: center;
+  color: #333;
+  font-size: 18px;
+  margin-top: 40px;
+}

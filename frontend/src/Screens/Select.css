@@ -1,0 +1,95 @@
+/* 🌈 Overall container */
+.select-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  padding: 20px;
+
+  /* 🎨 Smooth animated 4-color gradient background */
+  background: linear-gradient(135deg, #1e3c72, #2a5298, #f83600, #f9d423);
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: white;
+}
+
+/* 💫 Smooth background movement */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 🏷 Title styling */
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: white;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 🧩 Grid layout: 3 buttons per row */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 85%;
+  max-width: 1200px;
+  margin-bottom: 50px;
+  justify-items: center;
+}
+
+/* 🎛 Each language button */
+.lang-btn {
+  background-color: white;
+  border: 4px double #ffffff; /* double white border for contrast */
+  border-radius: 50px;
+  padding: 20px 40px;
+  font-size: 2rem;
+  font-weight: 600;
+  min-width: 180px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: #1a1a1a;
+}
+
+/* 💫 Hover effect */
+.lang-btn:hover {
+  background-color: #007bff;
+  color: white;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.4);
+}
+
+/* ✅ Active (selected) button */
+.lang-btn.active {
+  background-color: #007bff;
+  color: white;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+}
+
+/* 📝 Selection display */
+.selection-display {
+  margin-top: 30px;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.selected-lang {
+  color: #ffd700;
+  font-weight: 700;
+}

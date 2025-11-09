@@ -1,0 +1,152 @@
+[
+  {
+    "language": "javascript",
+    "question": "Which of the following is not a primitive data type in javascript?",
+    "options": ["String", "Boolean", "Object", "Number"],
+    "correctAnswer": "Object"
+  },
+  {
+    "language": "javascript",
+    "question": "What is the output of typeof null?",
+    "options": ["null", "undefined", "object", "number"],
+    "correctAnswer": "object"
+  },
+  {
+    "language": "javascript",
+    "question": "Which method is used to convert a JSON string into a javascript object?",
+    "options": ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.toObject()"],
+    "correctAnswer": "JSON.parse()"
+  },
+  {
+    "language": "javascript",
+    "question": "Which keyword is used to declare a block-scoped variable?",
+    "options": ["var", "let", "const", "both let and const"],
+    "correctAnswer": "both let and const"
+  },
+  {
+    "language": "javascript",
+    "question": "What will be the result of '2' + 2 in javascript?",
+    "options": ["4", "22", "NaN", "Error"],
+    "correctAnswer": "22"
+  },
+  {
+    "language": "javascript",
+    "question": "What is a closure in javascript?",
+    "options": [
+      "A function that returns another function",
+      "A function having access to its outer function’s variables",
+      "A function with no parameters",
+      "A function used for debugging"
+    ],
+    "correctAnswer": "A function having access to its outer function’s variables"
+  },
+  {
+    "language": "javascript",
+    "question": "What is the purpose of the 'this' keyword in javascript?",
+    "options": [
+      "It refers to the current object",
+      "It refers to the previous function",
+      "It refers to the global object always",
+      "It has no specific use"
+    ],
+    "correctAnswer": "It refers to the current object"
+  },
+  {
+    "language": "javascript",
+    "question": "Which array method creates a new array with all elements that pass a test?",
+    "options": ["map()", "filter()", "reduce()", "forEach()"],
+    "correctAnswer": "filter()"
+  },
+  {
+    "language": "javascript",
+    "question": "Which method is used to remove the last element from an array?",
+    "options": ["pop()", "shift()", "slice()", "splice()"],
+    "correctAnswer": "pop()"
+  },
+  {
+    "language": "javascript",
+    "question": "Which method can be used to combine two arrays?",
+    "options": ["concat()", "merge()", "append()", "combine()"],
+    "correctAnswer": "concat()"
+  },
+  {
+    "language": "javascript",
+    "question": "What will be the output of typeof NaN?",
+    "options": ["NaN", "undefined", "object", "number"],
+    "correctAnswer": "number"
+  },
+  {
+    "language": "javascript",
+    "question": "Which operator checks both value and type?",
+    "options": ["==", "===", "!=", "="],
+    "correctAnswer": "==="
+  },
+  {
+    "language": "javascript",
+    "question": "Which statement is true about arrow functions?",
+    "options": [
+      "They have their own 'this' context",
+      "They do not have their own 'this' context",
+      "They can be used as constructors",
+      "They are slower than regular functions"
+    ],
+    "correctAnswer": "They do not have their own 'this' context"
+  },
+  {
+    "language": "javascript",
+    "question": "Which function is used to schedule code to run after a delay?",
+    "options": ["setInterval()", "setTimeout()", "delay()", "wait()"],
+    "correctAnswer": "setTimeout()"
+  },
+  {
+    "language": "javascript",
+    "question": "What does the spread operator (...) do?",
+    "options": [
+      "Copies or expands iterable elements",
+      "Combines two numbers",
+      "Creates a deep copy of an object",
+      "Merges functions"
+    ],
+    "correctAnswer": "Copies or expands iterable elements"
+  },
+  {
+    "language": "javascript",
+    "question": "What will be the result of [1,2,3].map(x => x * 2)?",
+    "options": ["[1,2,3]", "[2,4,6]", "[1,4,9]", "Error"],
+    "correctAnswer": "[2,4,6]"
+  },
+  {
+    "language": "javascript",
+    "question": "Which of these statements about promises is true?",
+    "options": [
+      "A promise represents a value that may be available now, later, or never",
+      "A promise always resolves immediately",
+      "Promises block the main thread",
+      "Promises cannot be chained"
+    ],
+    "correctAnswer": "A promise represents a value that may be available now, later, or never"
+  },
+  {
+    "language": "javascript",
+    "question": "Which keyword is used to handle errors in async/await?",
+    "options": ["catch", "try/catch", "error", "awaitError"],
+    "correctAnswer": "try/catch"
+  },
+  {
+    "language": "javascript",
+    "question": "What is the purpose of the 'bind()' method?",
+    "options": [
+      "To bind an object to a function’s 'this' keyword",
+      "To create a new variable",
+      "To execute a function immediately",
+      "To define a new object"
+    ],
+    "correctAnswer": "To bind an object to a function’s 'this' keyword"
+  },
+  {
+    "language": "javascript",
+    "question": "Which event is triggered when a user clicks on an element?",
+    "options": ["onhover", "onclick", "onpress", "onselect"],
+    "correctAnswer": "onclick"
+  }
+]

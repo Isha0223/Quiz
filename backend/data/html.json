@@ -1,0 +1,142 @@
+[
+  {
+    "language": "HTML",
+    "question": "Which HTML element is used to define metadata about an HTML document?",
+    "options": ["<meta>", "<data>", "<head>", "<info>"],
+    "correctAnswer": "<meta>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which attribute specifies an alternate text for an image if the image cannot be displayed?",
+    "options": ["title", "alt", "src", "longdesc"],
+    "correctAnswer": "alt"
+  },
+  {
+    "language": "HTML",
+    "question": "Which HTML tag is used to embed a video file?",
+    "options": ["<media>", "<embed>", "<video>", "<movie>"],
+    "correctAnswer": "<video>"
+  },
+  {
+    "language": "HTML",
+    "question": "What is the purpose of the <figure> element in HTML5?",
+    "options": [
+      "To create animations",
+      "To wrap images, diagrams, or code examples with captions",
+      "To style text",
+      "To display tables"
+    ],
+    "correctAnswer": "To wrap images, diagrams, or code examples with captions"
+  },
+  {
+    "language": "HTML",
+    "question": "Which HTML attribute is used to open a link in a new tab?",
+    "options": ["new", "tab", "target='_blank'", "href='_new'"],
+    "correctAnswer": "target='_blank'"
+  },
+  {
+    "language": "HTML",
+    "question": "Which HTML element represents self-contained content, like a blog post?",
+    "options": ["<section>", "<div>", "<article>", "<content>"],
+    "correctAnswer": "<article>"
+  },
+  {
+    "language": "HTML",
+    "question": "What does the <canvas> element in HTML5 do?",
+    "options": [
+      "Displays images",
+      "Provides an area for drawing graphics using JavaScript",
+      "Embeds videos",
+      "Adds animations automatically"
+    ],
+    "correctAnswer": "Provides an area for drawing graphics using JavaScript"
+  },
+  {
+    "language": "HTML",
+    "question": "Which tag is used to specify a header for a document or section?",
+    "options": ["<section>", "<header>", "<head>", "<top>"],
+    "correctAnswer": "<header>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which element defines navigation links in HTML5?",
+    "options": ["<navigate>", "<nav>", "<menu>", "<route>"],
+    "correctAnswer": "<nav>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which input type is used to select a date in HTML5?",
+    "options": ["text", "calendar", "date", "datetime"],
+    "correctAnswer": "date"
+  },
+  {
+    "language": "HTML",
+    "question": "Which tag is used to group options inside a <select> element?",
+    "options": ["<optgroup>", "<optiongroup>", "<group>", "<selectgroup>"],
+    "correctAnswer": "<optgroup>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which HTML element is used for playing audio files?",
+    "options": ["<sound>", "<music>", "<audio>", "<media>"],
+    "correctAnswer": "<audio>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which attribute in <form> specifies the HTTP method to be used when sending form data?",
+    "options": ["method", "action", "target", "enctype"],
+    "correctAnswer": "method"
+  },
+  {
+    "language": "HTML",
+    "question": "Which element is used to display a scalar measurement or progress?",
+    "options": ["<progress>", "<meter>", "<input type='range'>", "<scale>"],
+    "correctAnswer": "<meter>"
+  },
+  {
+    "language": "HTML",
+    "question": "What is the correct HTML for making a checkbox?",
+    "options": [
+      "<input type='check'>",
+      "<checkbox>",
+      "<input type='checkbox'>",
+      "<input checkbox>"
+    ],
+    "correctAnswer": "<input type='checkbox'>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which attribute specifies a short hint that describes the expected value of an input field?",
+    "options": ["alt", "placeholder", "title", "hint"],
+    "correctAnswer": "placeholder"
+  },
+  {
+    "language": "HTML",
+    "question": "What is the correct HTML for linking an external CSS file?",
+    "options": [
+      "<stylesheet>style.css</stylesheet>",
+      "<style src='style.css'>",
+      "<link rel='stylesheet' href='style.css'>",
+      "<css>style.css</css>"
+    ],
+    "correctAnswer": "<link rel='stylesheet' href='style.css'>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which HTML5 element defines the footer of a document or section?",
+    "options": ["<bottom>", "<section>", "<footer>", "<end>"],
+    "correctAnswer": "<footer>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which element is used to define client-side scripts such as JavaScript?",
+    "options": ["<code>", "<script>", "<js>", "<link>"],
+    "correctAnswer": "<script>"
+  },
+  {
+    "language": "HTML",
+    "question": "Which element is used to embed another HTML page within a page?",
+    "options": ["<frame>", "<iframe>", "<embed>", "<object>"],
+    "correctAnswer": "<iframe>"
+  }
+]
