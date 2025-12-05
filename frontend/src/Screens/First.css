@@ -16,6 +16,10 @@ html, body {
   overflow-x: hidden; /* prevent side scroll */
 }
 
+.form-container h2 {
+  color: #000 !important;
+}
+
 /* 🎨 Gradient animation */
 @keyframes gradientMove {
   0% { background-position: 0% 50%; }
@@ -154,4 +158,30 @@ html, body {
   .form-toggle button {
     font-size: 14px;
   }
+}
+
+/* 👁️ Password Show/Hide */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px; /* space for eye icon */
+}
+
+.eye-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 20px;
+  color: #444;
+  transition: 0.2s;
+}
+
+.eye-icon:hover {
+  color: #2a5298;
 }

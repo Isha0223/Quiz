@@ -1,26 +1,14 @@
 import mongoose from "mongoose";
 
 const questionSchema = new mongoose.Schema({
-  language: {
-    type: String,
-    required: true,
-    lowercase: true,
-    trim: true,
-  },
-  question: {
-    type: String,
-    required: true,
-  },
-  options: {
-    type: [String],
-    required: true,
-  },
-  answer: {
-    type: String,
-    required: true,
-  },
+  question: String,
+  option1: String,
+  option2: String,
+  option3: String,
+  option4: String,
+  correctAnswer: String,
+  section: String,
 });
 
 const Question = mongoose.model("Question", questionSchema);
-
 export default Question;

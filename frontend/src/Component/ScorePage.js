@@ -1,186 +1,292 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ScorePage.css";
 
+/**
+ * ScorePage
+ * - Loads languageScores from localStorage key "languageScores" (object keyed by language)
+ * - Shows per-language cards with percentage, progress bar, rating badge, date
+ * - Shows current user name (localStorage.username) or "Guest"
+ * - Feedback textarea posts to /api/feedback and refreshes feedback list
+ * - Actions: Take quiz, Clear scores, Export JSON
+ *
+ * NOTE: If you used a different localStorage shape, adapt the parsing code below.
+ */
 const ScorePage = () => {
   const navigate = useNavigate();
   const [languageScores, setLanguageScores] = useState({});
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState("");
   const [feedbackList, setFeedbackList] = useState([]);
+  const [loadingFeedback, setLoadingFeedback] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  // try to show user avatar (uploaded file path provided in conversation)
+  const avatarSrc = "/mnt/data/908b08d0-42cd-48d5-9108-375b95698bc4.png";
+
+  // compute username
+  const username = localStorage.getItem("username") || "Guest";
 
   useEffect(() => {
-    // Load scores from localStorage
-    const saved = localStorage.getItem('languageScores');
+    // load scores
+    const saved = localStorage.getItem("languageScores");
     if (saved) {
-      setLanguageScores(JSON.parse(saved));
+      try {
+        setLanguageScores(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse saved languageScores:", e);
+        setLanguageScores({});
+      }
     }
-    // Load feedback from localStorage
-    const savedFeedback = localStorage.getItem('feedbackList');
-    if (savedFeedback) {
-      setFeedbackList(JSON.parse(savedFeedback));
-    }
+
+    // load feedbacks
+    loadFeedbacks();
   }, []);
 
-  const getRatingColor = (rating) => {
-    switch (rating) {
-      case "Excellent": return "#4caf50";
-      case "Good": return "#2196f3";
-      case "Average": return "#ff9800";
-      case "Bad": return "#f44336";
-      default: return "#666";
+  const loadFeedbacks = async () => {
+    setLoadingFeedback(true);
+    try {
+      const res = await fetch("http://localhost:5000/api/feedback");
+      if (!res.ok) {
+        throw new Error("Network response not ok");
+      }
+      const data = await res.json();
+      setFeedbackList(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error("Failed to fetch feedbacks:", err);
+      setFeedbackList([]);
+    } finally {
+      setLoadingFeedback(false);
     }
+  };
+
+  // rating label based on percentage
+  const getRatingLabel = (pct) => {
+    if (pct >= 90) return "Excellent";
+    if (pct >= 80) return "Very Good";
+    if (pct >= 70) return "Good";
+    if (pct >= 60) return "Average";
+    return "Needs Improvement";
+  };
+
+  const getRatingColor = (pct) => {
+    if (pct >= 90) return "#2ecc71"; // green
+    if (pct >= 80) return "#1e90ff"; // blue
+    if (pct >= 70) return "#f1c40f"; // yellow
+    if (pct >= 60) return "#ff8c00"; // orange
+    return "#e74c3c"; // red
   };
 
   const clearAllScores = () => {
-    setLanguageScores({});
-    localStorage.removeItem('languageScores');
-  };
+  // eslint-disable-next-line no-restricted-globals
+  const ok = window.confirm("Are you sure you want to clear all scores?");
+  if (!ok) return;
+
+  setLanguageScores({});
+  localStorage.removeItem("languageScores");
+};
 
   const takeQuiz = () => {
-    navigate('/'); // Navigate to home/language selection page
+    navigate("/Select");
   };
 
-  const submitFeedback = (e) => {
+  const exportScores = () => {
+    const dataStr = JSON.stringify(languageScores, null, 2);
+    const blob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "quiz-scores.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
-    if (feedback.trim()) {
-      const newFeedback = {
-        id: Date.now(),
-        text: feedback,
-        date: new Date().toLocaleString()
-      };
-      const updatedFeedback = [...feedbackList, newFeedback];
-      setFeedbackList(updatedFeedback);
-      localStorage.setItem('feedbackList', JSON.stringify(updatedFeedback));
-      setFeedback('');
-      alert('Thank you for your feedback!');
+    if (!feedback.trim()) {
+      alert("Please enter feedback before submitting.");
+      return;
+    }
+    setSubmitting(true);
+    const payload = {
+      text: feedback.trim(),
+      user: username,
+      date: new Date().toLocaleString(),
+    };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to save feedback");
+      }
+
+      setFeedback("");
+      await loadFeedbacks();
+    } catch (err) {
+      console.error("Error posting feedback:", err);
+      alert("Failed to save feedback. Try again later.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
+  const languages = Object.keys(languageScores);
+
   return (
-    <div className="score-page-container">
-      <div className="score-header">
-        <h1 className="score-title">📊 Quiz Scores</h1>
-        <p className="score-subtitle">Your quiz performance across all languages</p>
-      </div>
-
-      {Object.keys(languageScores).length === 0 ? (
-        <div className="no-scores">
-          <div className="no-scores-icon">📝</div>
-          <h3>No quiz scores yet</h3>
-          <p>Complete some quizzes to see your progress here!</p>
-          <button className="cta-button" onClick={takeQuiz}>
-            Start a Quiz
-          </button>
+    <div className="score-page-root">
+      <header className="score-header">
+        <div className="header-left">
+          <div className="avatar-wrap">
+            {/* optional avatar (provided image path) */}
+            <img src={avatarSrc} alt="avatar" className="avatar" />
+          </div>
+          <div>
+            <h1 className="main-title">Hi, {username} 👋</h1>
+            <p className="subtitle">Your quiz performance — quick overview</p>
+          </div>
         </div>
-      ) : (
-        <>
-          <div className="scores-section">
-            <div className="section-header">
-              <h2>Your Quiz Results</h2>
-              <div className="header-actions">
-                <button className="take-quiz-btn" onClick={takeQuiz}>
-                  Take New Quiz
-                </button>
-                <button className="clear-scores-btn" onClick={clearAllScores}>
-                  Clear All Scores
-                </button>
-              </div>
+
+        <div className="header-actions">
+          <button className="btn ghost" onClick={takeQuiz}>Take New Quiz</button>
+          <button className="btn outline" onClick={exportScores}>Export</button>
+          <button className="btn danger" onClick={clearAllScores}>Clear All</button>
+        </div>
+      </header>
+
+      <main className="score-main">
+        {languages.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-illustration">📝</div>
+            <h2>No quiz scores yet</h2>
+            <p>Complete quizzes to see scorecards for each language.</p>
+            <div>
+              <button className="btn primary" onClick={takeQuiz}>Start a Quiz</button>
             </div>
+          </div>
+        ) : (
+          <section className="scores-grid">
+            {languages.map((lang) => {
+              const data = languageScores[lang];
+              // expected shape: { score: number, total: number, percentage: number (0-100), rating: optional, date }
+              const score = data.score ?? 0;
+              const total = data.total ?? 0;
+              const pct = Number.isFinite(data.percentage) ? data.percentage : (total ? (score / total) * 100 : 0);
+              const rounded = Math.max(0, Math.min(100, Number(pct.toFixed(1))));
+              const label = getRatingLabel(rounded);
+              const color = getRatingColor(rounded);
 
-            <div className="scores-grid">
-              {Object.entries(languageScores).map(([language, scoreData]) => (
-                <div key={language} className="score-card">
-                  <div className="card-header">
-                    <h3 className="language-name">{language.toUpperCase()}</h3>
-                  </div>
-                  
-                  <div className="score-main">
-                    <div className="score-percentage" style={{ color: getRatingColor(scoreData.rating) }}>
-                      {scoreData.percentage.toFixed(1)}%
+              return (
+                <article className="score-card" key={lang} style={{ borderColor: color }}>
+                  <div className="card-top">
+                    <div>
+                      <h3 className="lang-name">{lang.toUpperCase()}</h3>
+                      <div className="attempt-date">Attempted: {data.date || "—"}</div>
                     </div>
-                    <div className="score-details">
-                      <span className="score-fraction">{scoreData.score}/{scoreData.total} correct</span>
-                      <span 
-                        className="score-rating"
-                        style={{ backgroundColor: getRatingColor(scoreData.rating) }}
-                      >
-                        {scoreData.rating}
-                      </span>
-                    </div>
+                    <div className="badge" style={{ backgroundColor: color }}>{label}</div>
                   </div>
 
-                  <div className="progress-container">
-                    <div className="progress-bar">
-                      <div 
+                  <div className="card-body">
+                    <div className="score-row">
+                      <div className="score-number">{rounded}%</div>
+                      <div className="score-meta">
+                        <div className="fraction">{score}/{total} correct</div>
+                        <div className="small-note">Points</div>
+                      </div>
+                    </div>
+
+                    <div className="progress-track" aria-hidden>
+                      <div
                         className="progress-fill"
-                        style={{ 
-                          width: `${scoreData.percentage}%`,
-                          backgroundColor: getRatingColor(scoreData.rating)
-                        }}
-                      ></div>
+                        style={{ width: `${rounded}%`, background: color }}
+                      />
                     </div>
-                    <span className="progress-text">{scoreData.percentage.toFixed(1)}%</span>
                   </div>
 
                   <div className="card-footer">
-                    <span className="attempt-date">Attempted on: {scoreData.date}</span>
+                    <button
+                       className="btn tiny"
+                        onClick={() => navigate("/Select")}
+                        >
+                        Retake
+                    </button>
+                    
+                    <button
+                      className="btn tiny ghost"
+                      onClick={() => {
+                        // remove this language
+                        const copy = { ...languageScores };
+                        delete copy[lang];
+                        setLanguageScores(copy);
+                        localStorage.setItem("languageScores", JSON.stringify(copy));
+                      }}
+                    >
+                      Remove
+                    </button>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
+                </article>
+              );
+            })}
+          </section>
+        )}
 
-          {/* Feedback Section */}
-          <div className="feedback-section">
-            <h2>Share Your Feedback</h2>
-            <p>We'd love to hear your thoughts on the quizzes!</p>
-            <form onSubmit={submitFeedback} className="feedback-form">
-              <textarea
-                value={feedback}
-                onChange={(e) => setFeedback(e.target.value)}
-                placeholder="Enter your feedback here..."
-                rows="4"
-                required
-              />
-              <button type="submit" className="submit-feedback-btn">Submit Feedback</button>
-            </form>
-            {feedbackList.length > 0 && (
-              <div className="feedback-list">
-                <h3>Previous Feedback</h3>
-                {feedbackList.map((item) => (
-                  <div key={item.id} className="feedback-item">
-                    <p>{item.text}</p>
-                    <small>{item.date}</small>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+        {/* Feedback panel */}
+        {/* Feedback panel — ONLY visible to admin */}
+{username === "admin" && (
+  <aside className="feedback-panel" aria-label="Feedback form and recent feedback">
+    <h3>Share Feedback</h3>
+    <p className="muted">Tell us what you liked or what we can improve.</p>
 
-          {/* Rating Legend */}
-          <div className="rating-legend">
-            <h4>Rating System:</h4>
-            <div className="legend-items">
-              <div className="legend-item">
-                <span className="legend-color" style={{ backgroundColor: "#4caf50" }}></span>
-                <span>Excellent (90-100%)</span>
+    <form className="feedback-form" onSubmit={handleFeedbackSubmit}>
+      <textarea
+        placeholder="Type your feedback..."
+        value={feedback}
+        onChange={(e) => setFeedback(e.target.value)}
+        rows={4}
+        required
+      />
+      <div className="feedback-actions">
+        <button className="btn primary" type="submit" disabled={submitting}>
+          {submitting ? "Submitting…" : "Submit Feedback"}
+        </button>
+        <button
+          type="button"
+          className="btn ghost"
+          onClick={() => setFeedback("")}
+          disabled={submitting}
+        >
+          Clear
+        </button>
+      </div>
+    </form>
+
+    <div className="recent-feedback">
+      <h4>Recent feedback</h4>
+      {loadingFeedback ? (
+        <div className="muted">Loading…</div>
+      ) : feedbackList.length === 0 ? (
+        <div className="muted">No feedback yet — be the first!</div>
+      ) : (
+        <ul>
+          {feedbackList.slice().reverse().map((item) => (
+            <li key={item._id || item.id || JSON.stringify(item).slice(0,10)}>
+              <div className="fb-row">
+                <strong className="fb-user">{item.user || "Anonymous"}</strong>
+                <span className="fb-date">{item.date}</span>
               </div>
-              <div className="legend-item">
-                <span className="legend-color" style={{ backgroundColor: "#2196f3" }}></span>
-                <span>Good (75-89%)</span>
-              </div>
-              <div className="legend-item">
-                <span className="legend-color" style={{ backgroundColor: "#ff9800" }}></span>
-                <span>Average (60-74%)</span>
-              </div>
-              <div className="legend-item">
-                <span className="legend-color" style={{ backgroundColor: "#f44336" }}></span>
-                <span>Need Improvement (0-59%)</span>
-              </div>
-            </div>
-          </div>
-        </>
+              <div className="fb-text">{item.text}</div>
+            </li>
+          ))}
+        </ul>
       )}
+    </div>
+  </aside>
+)}
+
+      </main>
     </div>
   );
 };

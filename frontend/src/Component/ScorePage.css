@@ -1,363 +1,319 @@
-/* ================================
-   FEEDBACK SECTION
-================================ */
-.feedback-section {
-  margin-top: 40px;
+/* ---------------------------------------------------
+   GENERAL LAYOUT
+--------------------------------------------------- */
+.score-page-root {
+  min-height: 100vh;
   padding: 20px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.feedback-form {
-  margin-top: 20px;
-}
-
-.feedback-form textarea {
-  width: 100%;
-  max-width: 500px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  resize: vertical;
-  font-family: inherit;
-}
-
-.submit-feedback-btn {
-  margin-top: 10px;
-  padding: 10px 20px;
-  background-color: #2196f3;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-.submit-feedback-btn:hover {
-  background-color: #1976d2;
-}
-
-.feedback-list {
-  margin-top: 20px;
-  text-align: left;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.feedback-item {
-  background-color: white;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.feedback-item small {
-  color: #666;
-  display: block;
-  margin-top: 5px;
-}
-
-/* ================================
-   SCORE PAGE SECTION
-================================ */
-.score-page-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: 'Poppins', sans-serif;
+  background: #f5f7fb;
+  font-family: "Poppins", sans-serif;
+  color: #222;
 }
 
 .score-header {
-  text-align: center;
-  margin-bottom: 40px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-.score-title {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
-  font-weight: 700;
-}
-
-.score-subtitle {
-  font-size: 1.2rem;
-  opacity: 0.9;
-  margin: 0;
-}
-
-/* Scores Section */
-.scores-section {
-  background: white;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  margin-bottom: 30px;
-}
-
-.section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.06);
   margin-bottom: 30px;
-  flex-wrap: wrap;
-  gap: 15px;
 }
 
-.section-header h2 {
-  color: #333;
-  margin: 0;
-  font-size: 1.8rem;
-}
-
-.header-actions {
+.header-left {
   display: flex;
   gap: 15px;
-  flex-wrap: wrap;
+  align-items: center;
 }
 
-.take-quiz-btn,
-.clear-scores-btn,
-.cta-button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+.avatar-wrap {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Header buttons */
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------
+   BUTTONS
+--------------------------------------------------- */
+.btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: 600;
-  transition: all 0.3s ease;
-  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
 }
 
-.take-quiz-btn,
-.cta-button {
+/* Main button */
+.btn.primary {
+  background: #4c6ef5;
+  color: white;
+}
+.btn.primary:hover {
+  background: #3b5bdb;
+}
+
+/* Outline button */
+.btn.outline {
+  border: 2px solid #4c6ef5;
+  background: transparent;
+  color: #4c6ef5;
+}
+.btn.outline:hover {
   background: #4c6ef5;
   color: white;
 }
 
-.take-quiz-btn:hover,
-.cta-button:hover {
-  background: #364fc7;
-  transform: translateY(-2px);
+/* Ghost button */
+.btn.ghost {
+  background: transparent;
+  color: #444;
+}
+.btn.ghost:hover {
+  background: #eceef5;
 }
 
-.clear-scores-btn {
-  background: #f44336;
+/* Danger button */
+.btn.danger {
+  background: #e74c3c;
   color: white;
 }
-
-.clear-scores-btn:hover {
-  background: #d32f2f;
-  transform: translateY(-2px);
+.btn.danger:hover {
+  background: #c0392b;
 }
 
-/* No Scores State */
-.no-scores {
+/* Tiny buttons */
+.btn.tiny {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------
+   EMPTY STATE
+--------------------------------------------------- */
+.empty-state {
   text-align: center;
-  padding: 60px 40px;
-  color: #666;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 60px 20px;
 }
-
-.no-scores-icon {
-  font-size: 4rem;
-  margin-bottom: 20px;
-}
-
-.no-scores h3 {
-  font-size: 1.5rem;
+.empty-illustration {
+  font-size: 60px;
   margin-bottom: 10px;
-  color: #333;
 }
 
-.no-scores p {
-  margin-bottom: 30px;
-  font-size: 1.1rem;
-}
-
-/* Scores Grid */
+/* ---------------------------------------------------
+   SCORE CARDS GRID
+--------------------------------------------------- */
 .scores-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
 }
 
+/* ---------------------------------------------------
+   SCORE CARD
+--------------------------------------------------- */
 .score-card {
-  background: #f8f9fa;
-  border-radius: 12px;
-  padding: 25px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 2px solid transparent;
-}
-
-.score-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  border-color: #e0e7ff;
-}
-
-.card-header {
-  margin-bottom: 20px;
-}
-
-.language-name {
-  margin: 0;
-  color: #333;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.score-main {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.score-percentage {
-  font-size: 3rem;
-  font-weight: bold;
-  margin-bottom: 10px;
-  line-height: 1;
-}
-
-.score-details {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  border-left: 6px solid #4c6ef5;
+  box-shadow: 0px 6px 14px rgba(0,0,0,0.07);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
 }
 
-.score-fraction {
-  color: #666;
-  font-size: 0.9rem;
+.lang-name {
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.score-rating {
+.attempt-date {
+  font-size: 12px;
+  color: #777;
+  margin-top: 2px;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
   color: white;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
+}
+
+/* Score body */
+.card-body {
+  margin-top: 15px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-number {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.score-meta {
+  font-size: 13px;
+  color: #666;
+}
+
+.fraction {
+  font-size: 14px;
   font-weight: 600;
 }
 
-.progress-container {
-  margin-bottom: 20px;
+.small-note {
+  font-size: 11px;
+  color: #888;
 }
 
-.progress-bar {
-  background: #e9ecef;
+/* Progress bar */
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e4e6ef;
   border-radius: 10px;
-  height: 8px;
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-top: 14px;
 }
 
 .progress-fill {
   height: 100%;
   border-radius: 10px;
-  transition: width 0.3s ease;
+  transition: width 0.7s ease;
 }
 
-.progress-text {
-  font-size: 0.8rem;
-  color: #666;
-  text-align: right;
-  display: block;
-}
-
+/* Footer buttons */
 .card-footer {
+  margin-top: 18px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------
+   FEEDBACK PANEL
+--------------------------------------------------- */
+.feedback-panel {
+  margin-top: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+}
+
+.feedback-panel h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.muted {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Feedback form */
+.feedback-form {
+  margin-top: 15px;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.feedback-actions {
+  margin-top: 10px;
+  display: flex;
   gap: 10px;
 }
 
-.attempt-date {
-  color: #999;
-  font-size: 0.8rem;
+/* Recent feedback list */
+.recent-feedback {
+  margin-top: 25px;
 }
 
-/* Rating Legend */
-.rating-legend {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+.recent-feedback ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.rating-legend h4 {
-  margin: 0 0 15px 0;
-  color: #333;
+.recent-feedback li {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
 }
 
-.legend-items {
+.fb-row {
   display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
 }
 
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.fb-user {
+  font-weight: 600;
 }
 
-.legend-color {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
+.fb-text {
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
-@media (max-width: 768px) {
-  .score-page-container {
-    padding: 15px;
-  }
-
-  .score-title {
-    font-size: 2rem;
-  }
-
-  .section-header {
+/* ---------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------- */
+@media (max-width: 780px) {
+  .score-header {
     flex-direction: column;
-    align-items: stretch;
+    text-align: center;
+    gap: 15px;
   }
 
   .header-actions {
+    flex-wrap: wrap;
     justify-content: center;
-  }
-
-  .scores-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .legend-items {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
-@media (max-width: 480px) {
-  .score-header {
-    padding: 30px 20px;
-  }
-
-  .score-title {
-    font-size: 1.8rem;
-  }
-
-  .score-percentage {
-    font-size: 2.5rem;
   }
 }

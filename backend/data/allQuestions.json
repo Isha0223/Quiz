@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6915db9d36e9145de34cb346",
+    "question": " What does pip stand for python?",
+    "option1": "a) Pip Installs Python",
+    "option2": "b) Pip Installs Packages",
+    "option3": "b) Pip Installs Packages",
+    "option4": "d) All of the mentioned",
+    "correctAnswer": "c) Preferred Installer Program",
+    "section": "python",
+    "__v": 0
+  }
+]

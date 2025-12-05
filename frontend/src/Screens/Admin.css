@@ -1,0 +1,81 @@
+/* Background and container setup */
+.admin-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #b13b2b, #ff4500);
+  padding: 40px 60px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Left Sidebar */
+.admin-sidebar {
+  flex: 0 0 150px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Form Section */
+.admin-form {
+  flex: 1;
+  max-width: 500px;
+  background-color: #fff7f3;
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: #333;
+  margin: 0 auto;
+}
+
+/* Heading */
+.admin-form h2 {
+  text-align: center;
+  color: #1d3b8b;
+  margin-bottom: 25px;
+}
+
+/* Input fields & labels */
+.admin-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.admin-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #f5faff;
+  box-sizing: border-box;
+}
+
+/* Add Question button */
+.admin-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #1d3b8b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.admin-form button:hover {
+  background-color: #162f6d;
+}
+
+/* Right section */
+.admin-existing {
+  flex: 0 0 200px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+}

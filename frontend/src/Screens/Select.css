@@ -1,95 +1,207 @@
-/* 🌈 Overall container */
-.select-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+/* 🍽️ Food-Themed Selection Page with FUN Animations */
+
+.select-body {
+  background: #e4a111;
   min-height: 100vh;
+  padding: 40px 20px;
   font-family: "Poppins", sans-serif;
-  text-align: center;
-  padding: 20px;
 
-  /* 🎨 Smooth animated 4-color gradient background */
-  background: linear-gradient(135deg, #1e3c72, #2a5298, #f83600, #f9d423);
-  background-size: 300% 300%;
-  animation: gradientMove 8s ease infinite;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  color: white;
+  /* Fade in whole page */
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
 }
 
-/* 💫 Smooth background movement */
-@keyframes gradientMove {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* 🎞️ Fade-in animation */
+@keyframes fadeIn {
+  to { opacity: 1; }
 }
 
-/* 🏷 Title styling */
-.title {
-  font-size: 4rem;
-  font-weight: 700;
-  margin-bottom: 50px;
-  color: white;
-  text-transform: uppercase;
-  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+.select-container {
+  max-width: 1200px;
+  margin: auto;
 }
 
-/* 🧩 Grid layout: 3 buttons per row */
-.button-grid {
+/* 🟧 Grid */
+.grid-box {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
-  width: 85%;
-  max-width: 1200px;
   margin-bottom: 50px;
-  justify-items: center;
+
+  /* subtle slide-up entry */
+  animation: slideUp 0.9s ease forwards;
+  opacity: 0;
 }
 
-/* 🎛 Each language button */
-.lang-btn {
-  background-color: white;
-  border: 4px double #ffffff; /* double white border for contrast */
-  border-radius: 50px;
-  padding: 20px 40px;
-  font-size: 2rem;
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* 🍩 Food Card */
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  border: 3px solid #f9d39b;
+  transition: 0.35s ease;
+
+  /* small floating animation */
+  animation: floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.card:hover {
+  transform: scale(1.08) rotate(-1deg);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+  border-color: #ffbd6b;
+}
+
+
+/* 🍒 Emoji Icon */
+.icon {
+  font-size: 50px;
+  margin-bottom: 12px;
+
+  /* cute bounce animation on load */
+  animation: bounceIn 0.7s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* 🍔 Card Header */
+.card h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #d2691e;
+  transition: 0.3s ease;
+}
+
+.card:hover h2 {
+  color: #ff6f1a;
+  transform: translateY(-3px);
+}
+
+/* 🧁 Description */
+.card p {
+  font-size: 14px;
+  color: #5a4633;
+  margin-bottom: 20px;
+  opacity: 0.85;
+}
+
+/* 🍟 Start Button */
+.start-btn {
+  background: #ff914d;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  font-size: 15px;
   font-weight: 600;
-  min-width: 180px;
+  border-radius: 30px;
   cursor: pointer;
-  transition: all 0.25s ease-in-out;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  color: #1a1a1a;
+  transition: 0.3s ease;
+
+  /* pulse animation */
+  animation: pulse 2s infinite ease-in-out;
 }
 
-/* 💫 Hover effect */
-.lang-btn:hover {
-  background-color: #007bff;
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.start-btn:hover {
+  background: #ff6f1a;
+  transform: scale(1.12);
+}
+
+
+/* 🍰 HOW IT WORKS BOX */
+.how-box {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 20px;
+  border: 3px solid #ffd8a8;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+
+  /* Fade-in delay for smooth reveal */
+  animation: fadeIn 1.3s ease forwards;
+  opacity: 0;
+}
+
+.how-box h2 {
+  margin-bottom: 15px;
+  color: #cd5c08;
+}
+
+.how-box p {
+  color: #4e3b2f;
+  margin-bottom: 18px;
+
+  /* smooth pop-in */
+  animation: popText 0.6s ease;
+}
+
+@keyframes popText {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.how-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.how-box ul li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #4e3b2f;
+  transition: 0.3s ease;
+}
+
+.how-box ul li:hover {
+  transform: translateX(8px);
+  color: #d2691e;
+}
+
+.how-box ul li span {
+  background: #ffa94d;
   color: white;
-  transform: scale(1.08);
-  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.4);
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 50%;
+  margin-right: 12px;
+  box-shadow: 0 4px 10px rgba(255, 148, 77, 0.3);
+
+  /* rotate animation */
+  animation: spinBadge 4s linear infinite;
 }
 
-/* ✅ Active (selected) button */
-.lang-btn.active {
-  background-color: #007bff;
-  color: white;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
-}
-
-/* 📝 Selection display */
-.selection-display {
-  margin-top: 30px;
-  font-size: 1.5rem;
-  color: #fff;
-}
-
-.selected-lang {
-  color: #ffd700;
-  font-weight: 700;
+@keyframes spinBadge {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
