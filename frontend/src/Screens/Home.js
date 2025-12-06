@@ -14,12 +14,12 @@ export default function Home() {
     { name: "C", key: "c" }
   ];
 
+  // ❌ Slides removed
   const QUESTION_TYPES = [
     "Fill in the blank",
     "Multiple choice",
     "Drag & Drop",
     "Poll",
-    "Slides",
     "Open ended",
     "Drop down"
   ];
@@ -39,13 +39,11 @@ export default function Home() {
 
   const sampleChips = SAMPLE_OPTIONS[selectedLang.key] || [];
 
-  // -----------------------------------------
-  // PREVIEW CONTENT FOR ONLY YOUR 7 TYPES
-  // -----------------------------------------
+  // UPDATED: Slides removed from preview list
   const PREVIEW_CONTENT = {
     "Fill in the blank": (
       <h3 className="preview-question">
-        Complete the HTML tag: {" "}
+        Complete the HTML tag:{" "}
         &lt;div <span className="drop-slot">_______</span>&gt;
       </h3>
     ),
@@ -77,10 +75,6 @@ export default function Home() {
         <button>Option 1</button>
         <button>Option 2</button>
       </div>
-    ),
-
-    "Slides": (
-      <div className="slide-box">📄 Your slide preview appears here</div>
     ),
 
     "Open ended": (
@@ -127,13 +121,10 @@ export default function Home() {
         </div>
 
         {/* Login Buttons */}
-        {/* Login Buttons */}
         <div className="btn-row">
-           <button className="btn user" onClick={() => navigate("/first")}> Sign Up</button>
-
-           <button className="btn admin" onClick={() => navigate("/first")}> Login</button>
-</div>
-
+          <button className="btn user" onClick={() => navigate("/first")}> Sign Up</button>
+          <button className="btn admin" onClick={() => navigate("/first")}> Login</button>
+        </div>
 
         {/* Question Types */}
         <section className="question-types-section" ref={typesRef}>
