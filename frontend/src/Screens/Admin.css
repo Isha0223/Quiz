@@ -1,81 +1,108 @@
-/* Background and container setup */
+/* --- Admin Page Container --- */
 .admin-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  width: 100%;
   min-height: 100vh;
-  background: linear-gradient(135deg, #b13b2b, #ff4500);
-  padding: 40px 60px;
-  color: white;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f4f6fc;
   font-family: "Poppins", sans-serif;
 }
 
-/* Left Sidebar */
-.admin-sidebar {
-  flex: 0 0 150px;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-/* Form Section */
-.admin-form {
-  flex: 1;
-  max-width: 500px;
-  background-color: #fff7f3;
-  padding: 30px 40px;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  color: #333;
-  margin: 0 auto;
-}
-
-/* Heading */
-.admin-form h2 {
+/* --- Title --- */
+.admin-title {
   text-align: center;
-  color: #1d3b8b;
   margin-bottom: 25px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #4a00e0;
 }
 
-/* Input fields & labels */
-.admin-form label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 6px;
+/* --- Card Styling --- */
+.admin-card {
+  background: #ffffff;
+  width: 90%;
+  max-width: 700px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.admin-card h2 {
+  font-size: 26px;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.admin-card p {
+  font-size: 15px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+/* --- Section Headings --- */
+.admin-card h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 20px;
   color: #444;
 }
 
-.admin-form input {
-  width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 16px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 15px;
-  background-color: #f5faff;
-  box-sizing: border-box;
+/* --- Grid Button Container --- */
+.grid-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
-/* Add Question button */
-.admin-form button {
-  width: 100%;
-  padding: 12px;
-  background-color: #1d3b8b;
-  color: white;
+/* --- Buttons --- */
+.grid-btn {
+  padding: 10px;
   border: none;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 10px;
+  background: #6a00ff;
+  color: white;
   cursor: pointer;
-  transition: background-color 0.3s;
+  font-size: 15px;
+  transition: 0.25s ease;
 }
 
-.admin-form button:hover {
-  background-color: #162f6d;
+.grid-btn:hover {
+  background: #4a00cc;
+  transform: translateY(-3px);
 }
 
-/* Right section */
-.admin-existing {
-  flex: 0 0 200px;
-  text-align: center;
-  font-size: 22px;
-  font-weight: 500;
+/* --- Admin Action Buttons --- */
+.admin-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.admin-buttons button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #0088ff;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-buttons button:hover {
+  background: #006dd6;
+  transform: scale(1.02);
+}
+
+/* --- Logout Button (Red) --- */
+.logout-btn {
+  background: #ff3b3b !important;
+}
+
+.logout-btn:hover {
+  background: #d62828 !important;
 }

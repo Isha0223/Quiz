@@ -1,4 +1,4 @@
-/* Reset browser styles */
+/* RESET + GLOBAL */
 html, body {
   height: 100%;
   width: 100%;
@@ -6,54 +6,46 @@ html, body {
   padding: 0;
   font-family: "Poppins", sans-serif;
 
-  /* ✅ Full-screen animated gradient background */
-  background: linear-gradient(135deg, #1e3c72, #2a5298, #f83600, #f9d423);
-  background-size: 400% 400%;
+  /* 🌟 Static full-screen background */
+  background: #09ade4;
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-position: center;
-  animation: gradientMove 10s ease infinite;
-  overflow-x: hidden; /* prevent side scroll */
+
+  overflow-x: hidden;
 }
 
+/* Fixes h2 color inside form */
 .form-container h2 {
   color: #000 !important;
 }
 
-/* 🎨 Gradient animation */
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* 🌟 Centered main content */
+/* MAIN LAYOUT */
 .container {
   display: flex;
-  flex-direction: column; /* Stack heading + form */
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100vh; /* grows with scroll */
+  min-height: 100vh;
   width: 100%;
   text-align: center;
   padding: 40px 0;
-  position: relative;
 }
 
-/* 🧠 Big Title */
+/* MAIN QUIZ TITLE */
 .quiz-title {
   font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 900;
-  color: #fff;
+  color: #059af7;
   margin-bottom: 40px;
   text-transform: uppercase;
   text-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
   letter-spacing: 3px;
 }
 
-/* 🧾 Form box */
+/* FORM BOX */
 .form-container {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(247, 251, 251, 0.92);
   padding: 40px;
   border-radius: 20px;
   width: min(90%, 400px);
@@ -62,7 +54,7 @@ html, body {
   backdrop-filter: blur(10px);
 }
 
-/* 🔁 Toggle buttons */
+/* TOGGLE BUTTONS */
 .form-toggle {
   display: flex;
   justify-content: space-between;
@@ -87,7 +79,7 @@ html, body {
   font-weight: bold;
 }
 
-/* ✍️ Inputs */
+/* INPUTS */
 .form input {
   width: 100%;
   padding: 12px;
@@ -103,7 +95,7 @@ html, body {
   outline: none;
 }
 
-/* 🔘 Main buttons */
+/* BUTTONS */
 .form button {
   width: 100%;
   padding: 12px;
@@ -121,14 +113,14 @@ html, body {
   background: #1e3c72;
 }
 
-/* 📄 Text below form */
+/* TEXT BELOW */
 .form p {
   margin-top: 15px;
   color: #555;
   font-size: 14px;
 }
 
-/* 🔗 Link-style buttons */
+/* LINK BUTTONS */
 .link-button {
   background: none;
   border: none;
@@ -144,7 +136,7 @@ html, body {
   color: #f83600;
 }
 
-/* 📱 Responsive */
+/* RESPONSIVE FIXES */
 @media (max-width: 400px) {
   .quiz-title {
     font-size: 2.8rem;
@@ -160,7 +152,7 @@ html, body {
   }
 }
 
-/* 👁️ Password Show/Hide */
+/* PASSWORD WRAPPER */
 .password-wrapper {
   position: relative;
   width: 100%;
@@ -168,7 +160,7 @@ html, body {
 
 .password-wrapper input {
   width: 100%;
-  padding-right: 40px; /* space for eye icon */
+  padding-right: 40px;
 }
 
 .eye-icon {
@@ -179,7 +171,7 @@ html, body {
   cursor: pointer;
   font-size: 20px;
   color: #444;
-  transition: 0.2s;
+  transition: 0.2s ease;
 }
 
 .eye-icon:hover {

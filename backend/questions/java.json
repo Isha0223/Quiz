@@ -1,0 +1,413 @@
+[
+
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which keyword is used to inherit a class in Java?",
+    "options": ["extends", "inherits", "implements", "super"],
+    "correctAnswer": "extends",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which method is the starting point of any Java program?",
+    "options": ["start()", "begin()", "main()", "init()"],
+    "correctAnswer": "main()",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Java is a ____ language.",
+    "options": ["Compiled", "Interpreted", "Both", "None"],
+    "correctAnswer": "Both",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which of the following is NOT a primitive type?",
+    "options": ["int", "float", "boolean", "String"],
+    "correctAnswer": "String",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which keyword prevents inheritance?",
+    "options": ["static", "final", "private", "sealed"],
+    "correctAnswer": "final",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which exception is thrown when dividing by zero?",
+    "options": ["IOException", "ArithmeticException", "RuntimeException", "NullPointerException"],
+    "correctAnswer": "ArithmeticException",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which collection does NOT allow duplicates?",
+    "options": ["List", "Set", "ArrayList", "Vector"],
+    "correctAnswer": "Set",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which keyword is used to create an object?",
+    "options": ["create", "make", "new", "init"],
+    "correctAnswer": "new",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which loop guarantees at least one execution?",
+    "options": ["for", "while", "do-while", "foreach"],
+    "correctAnswer": "do-while",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "mcq",
+    "question": "Which package contains ArrayList?",
+    "options": ["java.io", "java.util", "java.net", "java.lang"],
+    "correctAnswer": "java.util",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+
+
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "The keyword used to define a subclass is ______.",
+    "options": [],
+    "correctAnswer": "extends",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "Java code is executed inside the ______.",
+    "options": [],
+    "correctAnswer": "JVM",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "______ is used for method overloading and overriding.",
+    "options": [],
+    "correctAnswer": "Polymorphism",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "An object is created using the ______ keyword.",
+    "options": [],
+    "correctAnswer": "new",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "Java classes are stored in files with the extension ______.",
+    "options": [],
+    "correctAnswer": ".java",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "String in Java belongs to the ______ package.",
+    "options": [],
+    "correctAnswer": "java.lang",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "Java uses ______ to handle exceptions.",
+    "options": [],
+    "correctAnswer": "try-catch",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "The parent class of all Java classes is ______.",
+    "options": [],
+    "correctAnswer": "Object",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "The package keyword is written at the ______ of the file.",
+    "options": [],
+    "correctAnswer": "top",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Java",
+    "type": "fillblank",
+    "question": "A class can implement multiple ______.",
+    "options": [],
+    "correctAnswer": "interfaces",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+
+
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Which Java version do you prefer?",
+    "options": ["Java 8", "Java 11", "Java 17", "Java 21"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Which Java IDE do you like most?",
+    "options": ["IntelliJ IDEA", "Eclipse", "VS Code", "NetBeans"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Which OOP concept do you find easiest?",
+    "options": ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Which Java collection do you use most?",
+    "options": ["ArrayList", "HashMap", "HashSet", "LinkedList"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Your favorite Java feature?",
+    "options": ["Streams", "Lambda", "Generics", "Multithreading"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Preferred Java learning method?",
+    "options": ["Books", "Online Courses", "YouTube", "Practice"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Best Java backend framework?",
+    "options": ["Spring Boot", "Jakarta EE", "Micronaut", "Quarkus"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Who taught you Java?",
+    "options": ["Self-taught", "College", "Bootcamp", "Friend"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Java difficulty level?",
+    "options": ["Easy", "Medium", "Hard", "Very Hard"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+  {
+    "language": "Java",
+    "type": "poll",
+    "question": "Favorite Java datatype?",
+    "options": ["int", "String", "boolean", "float"],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": ""
+  },
+
+
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "Explain what JVM does.",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "What is the purpose of constructors in Java?",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "Describe the uses of interfaces.",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "Explain the difference between an Array and ArrayList.",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "What is multithreading?",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "Explain the concept of method overloading.",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "Why is Java platform independent?",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "Explain the purpose of the 'final' keyword.",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "What is exception handling and why is it used?",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  },
+  {
+    "language": "Java",
+    "type": "openended",
+    "question": "What is encapsulation in Java?",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  }
+
+]

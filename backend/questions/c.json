@@ -1,0 +1,47 @@
+[
+  {"language":"c","type":"mcq","question":"What is function overloading in C++?","options":["Defining multiple functions with the same name but different parameters","Using a function inside another function","Declaring the same function in multiple files","Calling a function multiple times"],"correctAnswer":"Defining multiple functions with the same name but different parameters","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"Which keyword is used to define a template in C++?","options":["class","template","typename","define"],"correctAnswer":"template","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"What is the main advantage of using references over pointers?","options":["References can be reassigned","References are safer and cannot be null","References use more memory","References must always be initialized to zero"],"correctAnswer":"References are safer and cannot be null","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"Which of the following best describes polymorphism?","options":["Ability to hide data","Ability of an object to take many forms","Ability to reuse code","Ability to overload operators"],"correctAnswer":"Ability of an object to take many forms","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"What happens if you do not define a destructor in your class?","options":["The program crashes","C++ automatically defines a default destructor","The object cannot be deleted","You must call delete manually"],"correctAnswer":"C++ automatically defines a default destructor","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"Which keyword is used to declare a friend function?","options":["friend","private","shared","protected"],"correctAnswer":"friend","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"Which operator is used to deallocate memory allocated by new?","options":["free","delete","remove","clear"],"correctAnswer":"delete","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"Which C++ feature allows multiple classes to share methods with the same name?","options":["Encapsulation","Inheritance","Polymorphism","Abstraction"],"correctAnswer":"Polymorphism","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"Which of these is NOT a type of inheritance in C++?","options":["Single","Multiple","Hybrid","Virtual"],"correctAnswer":"Virtual","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"mcq","question":"What will happen if you access an array out of bounds in C++?","options":["Compiler will throw an error","Program will automatically correct it","Undefined behavior may occur","Program will stop immediately"],"correctAnswer":"Undefined behavior may occur","draggableItems":[],"dropTargets":[],"answerType":""},
+
+  {"language":"c","type":"fillblank","question":"The keyword used to define templates in C++ is ______.","options":[],"correctAnswer":"template","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"A reference in C++ is safer because it cannot be ______.","options":[],"correctAnswer":"null","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"Polymorphism allows an object to take many ______.","options":[],"correctAnswer":"forms","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"If no destructor is defined, C++ creates a ______ destructor.","options":[],"correctAnswer":"default","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"The keyword used to declare a friend function is ______.","options":[],"correctAnswer":"friend","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"The operator that cannot be overloaded is ______.","options":[],"correctAnswer":"::","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"A shallow copy copies references, while a deep copy copies actual ______.","options":[],"correctAnswer":"data","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"The virtual keyword enables ______ polymorphism.","options":[],"correctAnswer":"runtime","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"A pure virtual function is written as ______.","options":[],"correctAnswer":"=0","draggableItems":[],"dropTargets":[],"answerType":"text"},
+  {"language":"c","type":"fillblank","question":"Constructors in C++ can be ______.","options":[],"correctAnswer":"overloaded","draggableItems":[],"dropTargets":[],"answerType":"text"},
+
+
+  {"language":"c","type":"poll","question":"Do you often overload operators in your code?","options":["Yes","No","Rarely"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Would you use 'final' to prevent overriding?","options":["Yes","No","Sometimes"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Do you use static members heavily?","options":["Yes","No","Sparingly"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Do you check array bounds manually or rely on caution?","options":["Check manually","Rely on caution","Use standard containers"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Which do you use for polymorphism mainly?","options":["Virtual functions","Function overloading","Templates"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Do you prefer to use 'delete' or smart pointer reset for deallocation?","options":["delete","smart pointer reset","both"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Do you include friend functions in your designs?","options":["Yes","No","Rarely"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Which is more important to you: performance or readability?","options":["Performance","Readability","Both equally"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Do you use abstract classes for APIs?","options":["Yes","No","Sometimes"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+  {"language":"c","type":"poll","question":"Do you prefer compile-time checks or runtime checks?","options":["Compile-time","Runtime","Both"],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":""},
+
+
+  {"language":"c","type":"openended","question":"Explain how smart pointers (unique_ptr/shared_ptr) manage ownership.","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"Describe the rule of three/five/zero in C++.","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"How do you implement polymorphic behavior across modules (separate compilation)?","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"Explain when and why to use virtual destructors.","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"Describe the advantages and disadvantages of multiple inheritance.","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"How would you implement a plugin system using abstract classes?","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"Explain exception safety and the basic levels (no-throw, strong, basic).","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"How can you prevent resource leaks in presence of exceptions?","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"Discuss the trade-offs between templates and runtime polymorphism.","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"},
+  {"language":"c","type":"openended","question":"How do you design a class hierarchy that is easy to extend but hard to misuse?","options":[],"correctAnswer":"","draggableItems":[],"dropTargets":[],"answerType":"paragraph"}
+]

@@ -1,0 +1,269 @@
+[
+ 
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which keyword is used to declare a variable in javascript?",
+    "options": ["var", "let", "const", "All of the above"],
+    "correctAnswer": "All of the above"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which method converts JSON text to a javascript object?",
+    "options": ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.toObject()"],
+    "correctAnswer": "JSON.parse()"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which operator is used for strict equality?",
+    "options": ["==", "===", "!=", "="],
+    "correctAnswer": "==="
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which method adds an element to the end of an array?",
+    "options": ["push()", "pop()", "shift()", "append()"],
+    "correctAnswer": "push()"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which of the following is NOT a javascript data type?",
+    "options": ["String", "Boolean", "Float", "Object"],
+    "correctAnswer": "Float"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which function is used to print output to the console?",
+    "options": ["console.write()", "console.log()", "print()", "log.console()"],
+    "correctAnswer": "console.log()"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which statement is used to handle errors?",
+    "options": ["try...catch", "if...else", "switch", "catch...throw"],
+    "correctAnswer": "try...catch"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which method removes the last element from an array?",
+    "options": ["pop()", "shift()", "remove()", "delete()"],
+    "correctAnswer": "pop()"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "What does DOM stand for?",
+    "options": ["Document Object Model", "Data Object Module", "Document Oriented Mapping", "Digital Object Model"],
+    "correctAnswer": "Document Object Model"
+  },
+  {
+    "language": "javascript",
+    "type": "mcq",
+    "question": "Which keyword is used to create a constant variable?",
+    "options": ["var", "let", "const", "constant"],
+    "correctAnswer": "const"
+  },
+
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The method used to convert an object into JSON text is ______.",
+    "correctAnswer": "JSON.stringify"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The keyword used to define a block-scoped variable is ______.",
+    "correctAnswer": "let"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The global object for browser environments is ______.",
+    "correctAnswer": "window"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The operator used for strict equality is ______.",
+    "correctAnswer": "==="
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The function used to delay execution is ______.",
+    "correctAnswer": "setTimeout"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "An array in javascript is enclosed within ______ brackets.",
+    "correctAnswer": "square"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The value returned when comparing NaN === NaN is ______.",
+    "correctAnswer": "false"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The keyword used to declare a function is ______.",
+    "correctAnswer": "function"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The method used to remove the first array element is ______.",
+    "correctAnswer": "shift"
+  },
+  {
+    "language": "javascript",
+    "type": "fillblank",
+    "question": "The javascript type used to store true/false values is ______.",
+    "correctAnswer": "boolean"
+  },
+
+ 
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which feature of javascript do you use the most?",
+    "options": ["Functions", "Arrays", "Objects", "DOM"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which ES6 feature improved your coding the most?",
+    "options": ["let/const", "Arrow functions", "Template strings", "Classes"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which loop do you prefer?",
+    "options": ["for", "while", "forEach", "map"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which JS datatype do you use the most?",
+    "options": ["string", "number", "object", "array"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which JS framework do you prefer?",
+    "options": ["React", "Angular", "Vue", "Svelte"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which DOM method do you use most?",
+    "options": ["querySelector", "getElementById", "getElementsByClassName", "innerHTML"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Preferred way of writing functions?",
+    "options": ["Arrow", "Normal", "Anonymous", "Constructor"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which operator do you use most?",
+    "options": ["===", "==", "+", "&&"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "Which array method is most useful?",
+    "options": ["map()", "filter()", "reduce()", "forEach()"],
+    "correctAnswer": ""
+  },
+  {
+    "language": "javascript",
+    "type": "poll",
+    "question": "What do you prefer for debugging?",
+    "options": ["console.log", "Debugger", "Alerts", "Try-catch"],
+    "correctAnswer": ""
+  },
+
+  
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "Explain how closures work in javascript.",
+    "answerType": "paragraph"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "What is event bubbling?",
+    "answerType": "text"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "Explain the difference between let, const, and var.",
+    "answerType": "paragraph"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "What is the purpose of promises?",
+    "answerType": "text"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "Describe the call stack in javascript.",
+    "answerType": "paragraph"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "What is the difference between map() and forEach()?",
+    "answerType": "text"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "Explain the concept of hoisting.",
+    "answerType": "paragraph"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "What are arrow functions and when should you use them?",
+    "answerType": "text"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "Explain what a callback function is.",
+    "answerType": "text"
+  },
+  {
+    "language": "javascript",
+    "type": "openended",
+    "question": "How does async/await improve asynchronous code?",
+    "answerType": "paragraph"
+  }
+
+]

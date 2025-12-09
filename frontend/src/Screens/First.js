@@ -7,12 +7,15 @@ export default function First() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Incoming data from navigation (optional)
   const showSignUp = location.state?.showSignUp ?? false;
-  const [isLogin, setIsLogin] = useState(showSignUp);
 
-  const [showPassword, setShowPassword] = useState(false); // 👁️ For SignUp & Login
+  // FIXED: Correct initial page (Login first)
+  const [isLogin, setIsLogin] = useState(!showSignUp);
 
-  // Sign Up State
+  const [showPassword, setShowPassword] = useState(false);
+
+  // SIGN UP STATE
   const [signUpData, setSignUpData] = useState({
     username: "",
     email: "",
@@ -20,49 +23,52 @@ export default function First() {
     role: "user",
   });
 
-  // Login State
+  // LOGIN STATE
   const [loginData, setLoginData] = useState({
     email: "",
     password: "",
     role: "user",
   });
 
-  // Handle Create Account
+  // -----------------------
+  //   HANDLE SIGNUP
+  // -----------------------
   const handleSignUp = () => {
     const { username, email, password, role } = signUpData;
 
     if (!username || !email || !password) {
-      alert("Please fill all the details");
+      alert("Please fill all fields");
       return;
     }
 
     if (password.length < 6) {
-      alert("Password must be at least 6 characters long");
+      alert("Password must be at least 6 characters");
       return;
     }
 
-    localStorage.setItem(
-      "userData",
-      JSON.stringify({ username, email, password, role })
-    );
+    localStorage.setItem("userData", JSON.stringify(signUpData));
 
     alert("Account created successfully!");
-    navigate("/Select");
+
+    if (role === "admin") navigate("/Admin");
+    else navigate("/Select");
   };
 
-  // Handle Login
+  // -----------------------
+  //   HANDLE LOGIN
+  // -----------------------
   const handleLogin = () => {
     const { email, password, role } = loginData;
 
     if (!email || !password) {
-      alert("Please fill all the details");
+      alert("Please fill all fields");
       return;
     }
 
     const storedUser = JSON.parse(localStorage.getItem("userData"));
 
     if (!storedUser) {
-      alert("No user found. Please create an account first.");
+      alert("No user found. Please create an account.");
       return;
     }
 
@@ -72,9 +78,11 @@ export default function First() {
       role === storedUser.role
     ) {
       alert("Login successful!");
-      navigate("/Select");
+
+      if (role === "admin") navigate("/Admin");
+      else navigate("/Select");
     } else {
-      alert("Invalid credentials or wrong role selected");
+      alert("Invalid credentials or selected wrong role");
     }
   };
 
@@ -83,18 +91,27 @@ export default function First() {
       <h1 className="quiz-title">QUIZ</h1>
 
       <div className="form-container">
+        {/* Toggle Buttons */}
         <div className="form-toggle">
-          <button className={isLogin ? "active" : ""} onClick={() => setIsLogin(true)}>
+          <button
+            className={!isLogin ? "active" : ""}
+            onClick={() => setIsLogin(false)}
+          >
             Sign Up
           </button>
 
-          <button className={!isLogin ? "active" : ""} onClick={() => setIsLogin(false)}>
+          <button
+            className={isLogin ? "active" : ""}
+            onClick={() => setIsLogin(true)}
+          >
             Login
           </button>
         </div>
 
+        {/* --------------------------------- */}
         {/* SIGN UP FORM */}
-        {isLogin ? (
+        {/* --------------------------------- */}
+        {!isLogin ? (
           <div className="form">
             <h2>Sign Up – {signUpData.role === "admin" ? "Admin" : "User"}</h2>
 
@@ -116,7 +133,6 @@ export default function First() {
               }
             />
 
-            {/* 👁️ PASSWORD WITH EYE ICON */}
             <div className="password-wrapper">
               <input
                 type={showPassword ? "text" : "password"}
@@ -134,7 +150,6 @@ export default function First() {
               </span>
             </div>
 
-            {/* ROLE SELECT */}
             <select
               value={signUpData.role}
               onChange={(e) =>
@@ -148,12 +163,14 @@ export default function First() {
             <button onClick={handleSignUp}>Create Account</button>
 
             <p>Already have an account?</p>
-            <button className="link-button" onClick={() => setIsLogin(false)}>
+            <button className="link-button" onClick={() => setIsLogin(true)}>
               Login
             </button>
           </div>
         ) : (
-          // LOGIN FORM
+          /* --------------------------------- */
+          /* LOGIN FORM */
+          /* --------------------------------- */
           <div className="form">
             <h2>Login – {loginData.role === "admin" ? "Admin" : "User"}</h2>
 
@@ -166,7 +183,6 @@ export default function First() {
               }
             />
 
-            {/* 👁️ LOGIN PASSWORD WITH EYE ICON */}
             <div className="password-wrapper">
               <input
                 type={showPassword ? "text" : "password"}
@@ -197,7 +213,7 @@ export default function First() {
             <button onClick={handleLogin}>Login</button>
 
             <p>Don't have an account?</p>
-            <button className="link-button" onClick={() => setIsLogin(true)}>
+            <button className="link-button" onClick={() => setIsLogin(false)}>
               Sign Up
             </button>
           </div>

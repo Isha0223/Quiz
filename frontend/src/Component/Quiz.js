@@ -2,188 +2,242 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./Quiz.css";
 
-export default function Quiz() {
-  const { language } = useParams();
-  const navigate = useNavigate();
+export default function QuizPage() {
+    const { language, type } = useParams();
+    const navigate = useNavigate();
 
-  const [questions, setQuestions] = useState(null);
-  const [error, setError] = useState("");
-  const [index, setIndex] = useState(0);
+    const [questions, setQuestions] = useState([]);
+    const [index, setIndex] = useState(0);
+    const [selected, setSelected] = useState(null);
+    const [score, setScore] = useState(0);
+    const [isLoading, setIsLoading] = useState(true);
 
-  const [selectedIndex, setSelectedIndex] = useState(null);
-  const [isCorrect, setIsCorrect] = useState(null);
-  const [score, setScore] = useState(0);
+    const [userInput, setUserInput] = useState("");
 
-  useEffect(() => {
-    if (!language) return;
-    fetch(`http://localhost:5000/api/questions/${language}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (!Array.isArray(data) || data.length === 0) {
-          setError("No questions found.");
-          return;
+    const current = questions[index];
+    const isLastQuestion = index === questions.length - 1;
+
+    const fixedType = type.toLowerCase();
+
+    // -----------------------------------------
+    // FETCH QUESTIONS
+    // -----------------------------------------
+    useEffect(() => {
+        setIsLoading(true);
+        setQuestions([]);
+        setIndex(0);
+        setScore(0);
+
+        const URL = `http://localhost:5000/api/questions?language=${language.toLowerCase()}&type=${fixedType}`;
+
+        fetch(URL)
+            .then((res) => res.json())
+            .then((data) => setQuestions(data.questions || []))
+            .catch(() => alert("Server error"))
+            .finally(() => setIsLoading(false));
+    }, [language, fixedType]);
+
+    // -----------------------------------------
+    // CHECK ANSWER (NO AUTO NEXT)
+    // -----------------------------------------
+    const handleSubmit = () => {
+        if (!current) return;
+
+        let userAnswer = selected ?? userInput;
+        if (userAnswer == null) return;
+
+        const right = current.correctAnswer?.toString().trim().toLowerCase();
+        const user = userAnswer.toString().trim().toLowerCase();
+
+        if (current.type === "mcq" || current.type === "fillblank") {
+            if (user === right) setScore((p) => p + 1);
         }
-        setQuestions(data);
-      })
-      .catch(() => setError("Failed to load questions"));
-  }, [language]);
 
-  if (error) return <p className="quiz-msg error">{error}</p>;
-  if (!questions) return <p className="quiz-msg">Loading questions...</p>;
+        handleNext();
+    };
 
-  const q = questions[index];
+    // -----------------------------------------
+    // NEXT / PREVIOUS
+    // -----------------------------------------
+    const handleNext = () => {
+        if (isLastQuestion) {
+            navigate("/score", { state: { score, total: questions.length } });
+            return;
+        }
 
-  const handleOptionClick = (opt, i) => {
-    // block clicking if already selected
-    if (selectedIndex !== null) return;
+        setIndex((p) => p + 1);
+        setSelected(null);
+        setUserInput("");
+    };
 
-    setSelectedIndex(i);
+    const handlePrev = () => {
+        if (index > 0) {
+            setIndex((p) => p - 1);
+            setSelected(null);
+            setUserInput("");
+        }
+    };
 
-    if (opt === q.correctAnswer) {
-      setIsCorrect(true);
-      setScore((s) => s + 1);
-    } else {
-      setIsCorrect(false);
+    // -----------------------------------------
+    // LOADING
+    // -----------------------------------------
+    if (isLoading) {
+        return (
+            <div className="quiz-loading">
+                <h1>Loading...</h1>
+                <p>Fetching {language} / {fixedType} questions...</p>
+            </div>
+        );
     }
-  };
 
-  const handleNext = () => {
-    if (index < questions.length - 1) {
-      setIndex((idx) => idx + 1);
-      setSelectedIndex(null);
-      setIsCorrect(null);
+    // -----------------------------------------
+    // NO QUESTIONS
+    // -----------------------------------------
+    if (questions.length === 0) {
+        return (
+            <div className="quiz-no-data">
+                <h1>No Questions Found 😥</h1>
+                <p>No {fixedType} questions found for {language}.</p>
+                <button className="btn-back" onClick={() => navigate("/select-quiz")}>
+                    Go Back
+                </button>
+            </div>
+        );
     }
-  };
 
-  const handlePrev = () => {
-    if (index > 0) {
-      setIndex((idx) => idx - 1);
-      setSelectedIndex(null);
-      setIsCorrect(null);
-    }
-  };
+    // -----------------------------------------
+    // MAIN QUIZ UI
+    // -----------------------------------------
+    return (
+        <div className="quiz-container">
+            <h2 className="quiz-title">
+                {language.toUpperCase()} • {fixedType.toUpperCase()}
+            </h2>
 
-  const handleSubmit = () => {
-  const percentage = (score / questions.length) * 100;
+            <div className="quiz-card">
+                <h3 className="quiz-question">
+                    Q{index + 1}: {current.question}
+                </h3>
 
-  const rating =
-    percentage >= 90
-      ? "Excellent"
-      : percentage >= 75
-      ? "Good"
-      : percentage >= 60
-      ? "Average"
-      : "Bad";
+                {/* MCQ UPDATED */}
+                {current.type === "mcq" && (
+                    <>
+                        {current.options?.map((opt, i) => {
+                            let className = "quiz-option";
 
-  const newScoreData = {
-    score,
-    total: questions.length,
-    percentage,
-    rating,
-    date: new Date().toLocaleString(),
-  };
+                            if (selected !== null) {
+                                if (opt === current.correctAnswer) {
+                                    className += " correct"; // Green
+                                } else if (opt === selected) {
+                                    className += " wrong"; // Red
+                                }
+                            }
 
-  const saved = localStorage.getItem("languageScores");
-  const existingScores = saved ? JSON.parse(saved) : {};
+                            return (
+                                <button
+                                    key={i}
+                                    onClick={() => selected === null && setSelected(opt)}
+                                    className={className}
+                                    disabled={selected !== null}
+                                >
+                                    {opt}
+                                </button>
+                            );
+                        })}
 
-  existingScores[language] = newScoreData;
+                        <div className="quiz-navigation">
+                            <button
+                                className="btn-prev"
+                                onClick={handlePrev}
+                                disabled={index === 0}
+                            >
+                                ← Previous
+                            </button>
 
-  localStorage.setItem("languageScores", JSON.stringify(existingScores));
+                            <button
+                                className="btn-next"
+                                onClick={handleSubmit}
+                                disabled={selected === null}
+                            >
+                                {isLastQuestion ? "Submit Quiz" : "Next →"}
+                            </button>
+                        </div>
+                    </>
+                )}
 
-  navigate("/score");
-};
+                {/* FILL BLANK */}
+                {current.type === "fillblank" && (
+                    <div className="quiz-non-mcq-controls">
+                        <input
+                            type="text"
+                            className="quiz-input"
+                            placeholder="Enter your answer..."
+                            value={userInput}
+                            onChange={(e) => setUserInput(e.target.value)}
+                        />
 
-  const isLast = index === questions.length - 1;
+                        <button
+                            className="btn-next"
+                            onClick={handleSubmit}
+                            disabled={userInput.trim() === ""}
+                        >
+                            {isLastQuestion ? "Submit Quiz" : "Next →"}
+                        </button>
+                    </div>
+                )}
 
-  return (
-    <div className="quiz-container">
-      <header className="quiz-header">
-        <h2 className="quiz-title">{language ? language.toUpperCase() : "Quiz"} Quiz</h2>
-        <div className="quiz-progress">Question {index + 1} of {questions.length}</div>
-      </header>
+                {/* OPEN ENDED */}
+                {current.type === "openended" && (
+                    <div className="quiz-non-mcq-controls">
+                        <textarea
+                            className="quiz-textarea"
+                            placeholder="Write your answer..."
+                            value={userInput}
+                            onChange={(e) => setUserInput(e.target.value)}
+                        />
 
-      <main className="quiz-main">
-        <div className="question-text">{q.question}</div>
+                        <button
+                            className="btn-next"
+                            onClick={handleNext}
+                            disabled={userInput.trim() === ""}
+                        >
+                            {isLastQuestion ? "Submit Quiz" : "Next →"}
+                        </button>
+                    </div>
+                )}
 
-        <div className="options-list" role="list">
-          {q.options.map((opt, i) => {
-            let optClass = "option";
-            // styling rules:
-            // - if user hasn't selected anything -> normal
-            // - if selected and correct -> selected correct (green)
-            // - if selected and wrong -> selected wrong (red) for selected; show correct option as green
-            if (selectedIndex !== null) {
-              if (i === selectedIndex) {
-                optClass += isCorrect ? " correct selected" : " wrong selected";
-              } else if (opt === q.correctAnswer) {
-                // reveal the correct answer whenever a selection was made
-                optClass += " correct";
-              } else {
-                optClass += " disabled";
-              }
-            } else {
-              optClass += " hoverable";
-            }
+                {/* POLL */}
+                {current.type === "poll" && (
+                    <>
+                        <p className="note-text">Polls are for data collection (no score).</p>
 
-            return (
-              <button
-                key={i}
-                className={optClass}
-                onClick={() => handleOptionClick(opt, i)}
-                disabled={selectedIndex !== null}
-                aria-pressed={selectedIndex === i}
-                >
+                        {current.options?.map((opt, i) => (
+                            <button
+                                key={i}
+                                onClick={() => setSelected(opt)}
+                                className={`quiz-option ${selected === opt ? "selected" : ""}`}
+                            >
+                                {opt}
+                            </button>
+                        ))}
 
-                <span className="option-index">{String.fromCharCode(65 + i)}</span>
-                <span className="option-text">{opt}</span>
-              </button>
-            );
-          })}
+                        <button
+                            className="btn-next"
+                            onClick={handleNext}
+                            disabled={selected === null}
+                        >
+                            {isLastQuestion ? "Finish" : "Next →"}
+                        </button>
+                    </>
+                )}
+
+                <div className="quiz-footer">
+                    <p className="quiz-counter">
+                        Question {index + 1} / {questions.length}
+                    </p>
+                    <p className="quiz-score">Score: {score}</p>
+                </div>
+            </div>
         </div>
-
-        {/* Feedback row: only visible after a selection */}
-        {selectedIndex !== null && (
-          <div className="feedback-row">
-            {isCorrect ? (
-              <div className="feedback correct">
-                ✅ Correct!
-              </div>
-            ) : (
-              <div className="feedback wrong">
-                ❌ Wrong — correct answer: <strong>{q.correctAnswer}</strong>
-              </div>
-            )}
-          </div>
-        )}
-      </main>
-
-      <footer className="nav-buttons">
-        <button
-          onClick={handlePrev}
-          disabled={index === 0}
-          className="btn prev-btn"
-        >
-          ← Prev
-        </button>
-
-        {!isLast ? (
-          <button
-            onClick={handleNext}
-            disabled={selectedIndex === null}
-            className="btn next-btn"
-          >
-            Next →
-          </button>
-        ) : (
-          <button
-            onClick={handleSubmit}
-            disabled={selectedIndex === null}
-            className="btn submit-btn"
-          >
-            Submit
-          </button>
-        )}
-      </footer>
-    </div>
-  );
+    );
 }

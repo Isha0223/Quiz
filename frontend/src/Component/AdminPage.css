@@ -1,0 +1,97 @@
+.admin-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.admin-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.admin-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.admin-card h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #2b4f81;
+}
+
+label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 600;
+}
+
+textarea,
+select,
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 15px;
+  background: #2b4f81;
+  color: white;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #1e3a60;
+}
+
+.question-list {
+  margin-top: 15px;
+}
+
+.question-item {
+  background: #f7f9fc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border-left: 4px solid #2b4f81;
+}
+
+.btn-delete {
+  background: #ff4c4c;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  float: right;
+}
+
+.btn-delete:hover {
+  background: #d63838;
+}

@@ -1,0 +1,55 @@
+/* ALL QUESTIONS PAGE */
+
+.all-container {
+  width: 85%;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.all-container h2 {
+  text-align: center;
+  color: #6a0dad;
+  font-size: 30px;
+}
+
+.question-list {
+  margin-top: 25px;
+}
+
+.question-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.question-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 18px rgba(0,0,0,0.12);
+}
+
+.question-card h3 {
+  color: #333;
+  font-size: 20px;
+}
+
+.question-card p {
+  margin: 8px 0;
+  color: #555;
+}
+
+.question-card strong {
+  color: #6a0dad;
+}
+
+.question-card ul {
+  margin: 8px 0 10px 25px;
+  color: #444;
+}
+
+.question-card li {
+  margin-bottom: 4px;
+}

@@ -1,0 +1,49 @@
+[
+  { "language": "HTML", "type": "mcq", "question": "Which tag is used to create a hyperlink?", "options": ["<a>", "<link>", "<href>", "<url>"], "correctAnswer": "<a>" },
+  { "language": "HTML", "type": "mcq", "question": "Which tag is used to insert an image?", "options": ["<image>", "<pic>", "<img>", "<src>"], "correctAnswer": "<img>" },
+  { "language": "HTML", "type": "mcq", "question": "Which HTML tag is used for the largest heading?", "options": ["<heading>", "<h1>", "<h6>", "<head>"], "correctAnswer": "<h1>" },
+  { "language": "HTML", "type": "mcq", "question": "Which tag is used to display a table row?", "options": ["<row>", "<tr>", "<td>", "<table-row>"], "correctAnswer": "<tr>" },
+  { "language": "HTML", "type": "mcq", "question": "Which tag is used for bold text?", "options": ["<strong>", "<b>", "<bold>", "Both A and B"], "correctAnswer": "Both A and B" },
+  { "language": "HTML", "type": "mcq", "question": "What does HTML stand for?", "options": ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks Text Making Language", "Hyper Text Machine Language"], "correctAnswer": "Hyper Text Markup Language" },
+  { "language": "HTML", "type": "mcq", "question": "Which is used to create ordered lists?", "options": ["<ol>", "<ul>", "<li>", "<list>"], "correctAnswer": "<ol>" },
+  { "language": "HTML", "type": "mcq", "question": "Which HTML tag is used to create a line break?", "options": ["<lb>", "<break>", "<br>", "<line>"], "correctAnswer": "<br>" },
+  { "language": "HTML", "type": "mcq", "question": "What is the correct tag for a horizontal line?", "options": ["<hr>", "<line>", "<hl>", "<hline>"], "correctAnswer": "<hr>" },
+  { "language": "HTML", "type": "mcq", "question": "Where does the <title> tag go?", "options": ["Inside <body>", "Inside <footer>", "Inside <head>", "Anywhere"], "correctAnswer": "Inside <head>" },
+
+
+  { "language": "HTML", "type": "fillblank", "question": "The tag used to insert a line break is ______.", "correctAnswer": "<br>" },
+  { "language": "HTML", "type": "fillblank", "question": "The HTML element used to show bold text is ______.", "correctAnswer": "<b>" },
+  { "language": "HTML", "type": "fillblank", "question": "HTML stands for ______.", "correctAnswer": "Hyper Text Markup Language" },
+  { "language": "HTML", "type": "fillblank", "question": "The <img> tag uses the ______ attribute to define image source.", "correctAnswer": "src" },
+  { "language": "HTML", "type": "fillblank", "question": "The <a> tag uses the ______ attribute for the link URL.", "correctAnswer": "href" },
+  { "language": "HTML", "type": "fillblank", "question": "HTML lists with numbers use the ______ tag.", "correctAnswer": "<ol>" },
+  { "language": "HTML", "type": "fillblank", "question": "To create a form, we use the ______ tag.", "correctAnswer": "<form>" },
+  { "language": "HTML", "type": "fillblank", "question": "The element used to group block content is ______.", "correctAnswer": "<div>" },
+  { "language": "HTML", "type": "fillblank", "question": "The HTML tag for defining a table cell is ______.", "correctAnswer": "<td>" },
+  { "language": "HTML", "type": "fillblank", "question": "The HTML comment syntax starts with ______.", "correctAnswer": "<!--" },
+
+
+  { "language": "HTML", "type": "poll", "question": "Do you use HTML daily?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Is HTML a programming language?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Do you prefer semantic HTML?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Is <div> the most commonly used tag?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Do you know the difference between <ul> and <ol>?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Is HTML used for structuring web pages?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Do you use forms in HTML frequently?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Do you like using tables?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Do you prefer external CSS?", "options": ["Yes", "No"] },
+  { "language": "HTML", "type": "poll", "question": "Have you used HTML5 semantic tags?", "options": ["Yes", "No"] },
+
+
+  { "language": "HTML", "type": "openended", "question": "What is HTML?" },
+  { "language": "HTML", "type": "openended", "question": "Explain the purpose of the <head> tag." },
+  { "language": "HTML", "type": "openended", "question": "What are semantic tags?" },
+  { "language": "HTML", "type": "openended", "question": "Explain the difference between <div> and <span>." },
+  { "language": "HTML", "type": "openended", "question": "What are HTML attributes?" },
+  { "language": "HTML", "type": "openended", "question": "What is the use of the <meta> tag?" },
+  { "language": "HTML", "type": "openended", "question": "Explain the HTML document structure." },
+  { "language": "HTML", "type": "openended", "question": "What is the use of <iframe>?" },
+  { "language": "HTML", "type": "openended", "question": "Define self-closing tags." },
+  { "language": "HTML", "type": "openended", "question": "What are block-level elements?" }
+
+]

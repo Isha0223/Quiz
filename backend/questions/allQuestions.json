@@ -1,0 +1,52 @@
+[
+  {
+    "language": "HTML",
+    "type": "MCQ",
+    "question": "Which HTML element defines metadata?",
+    "options": ["<meta>", "<info>", "<data>", "<header>"],
+    "correctAnswer": "<meta>",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "HTML",
+    "type": "Fill in the blank",
+    "question": "The _____ tag defines a hyperlink in HTML.",
+    "options": [],
+    "correctAnswer": "<a>",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "CSS",
+    "type": "MCQ",
+    "question": "Which property changes text color?",
+    "options": ["color", "text-color", "font-color", "foreground"],
+    "correctAnswer": "color",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "JavaScript",
+    "type": "Dropdown",
+    "question": "Which keyword declares a variable?",
+    "options": ["var", "int", "declare", "set"],
+    "correctAnswer": "var",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "text"
+  },
+  {
+    "language": "Python",
+    "type": "Open ended",
+    "question": "Explain what a Python list is.",
+    "options": [],
+    "correctAnswer": "",
+    "draggableItems": [],
+    "dropTargets": [],
+    "answerType": "paragraph"
+  }
+]

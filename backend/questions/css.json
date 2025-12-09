@@ -1,0 +1,49 @@
+[
+  { "language": "css", "type": "mcq", "question": "Which property is used to change text color?", "options": ["font-color", "text-color", "color", "text-style"], "correctAnswer": "color" },
+  { "language": "css", "type": "mcq", "question": "Which css property controls the text size?", "options": ["font-style", "text-size", "font-size", "size"], "correctAnswer": "font-size" },
+  { "language": "css", "type": "mcq", "question": "Which property is used for background color?", "options": ["background-color", "bg-color", "color-bg", "background"], "correctAnswer": "background-color" },
+  { "language": "css", "type": "mcq", "question": "Which symbol is used for ID selectors?", "options": [".", "#", "!", "*"], "correctAnswer": "#" },
+  { "language": "css", "type": "mcq", "question": "Which display property shows elements in a new line?", "options": ["inline", "block", "flex", "grid"], "correctAnswer": "block" },
+  { "language": "css", "type": "mcq", "question": "Which property adds space inside an element?", "options": ["padding", "margin", "border", "spacing"], "correctAnswer": "padding" },
+  { "language": "css", "type": "mcq", "question": "Which unit is relative to the root font size?", "options": ["px", "em", "rem", "%"], "correctAnswer": "rem" },
+  { "language": "css", "type": "mcq", "question": "Which property is used for rounded corners?", "options": ["corner-radius", "border-style", "border-radius", "radius"], "correctAnswer": "border-radius" },
+  { "language": "css", "type": "mcq", "question": "Which keyword makes text bold?", "options": ["strong", "bold", "weight", "font-weight"], "correctAnswer": "font-weight" },
+  { "language": "css", "type": "mcq", "question": "Which css property is used for shadows?", "options": ["box-shadow", "shadow", "border-shadow", "element-shadow"], "correctAnswer": "box-shadow" },
+
+
+  { "language": "css", "type": "fillblank", "question": "The css property used to change text color is ______.", "correctAnswer": "color" },
+  { "language": "css", "type": "fillblank", "question": "The ______ property adds space inside a box.", "correctAnswer": "padding" },
+  { "language": "css", "type": "fillblank", "question": "ID selectors in css start with ______.", "correctAnswer": "#" },
+  { "language": "css", "type": "fillblank", "question": "To underline text, we use ______.", "correctAnswer": "text-decoration" },
+  { "language": "css", "type": "fillblank", "question": "The property used to set background color is ______.", "correctAnswer": "background-color" },
+  { "language": "css", "type": "fillblank", "question": "The css unit relative to the root element is ______.", "correctAnswer": "rem" },
+  { "language": "css", "type": "fillblank", "question": "css stands for ______.", "correctAnswer": "Cascading Style Sheets" },
+  { "language": "css", "type": "fillblank", "question": "The css property used for element shadow is ______.", "correctAnswer": "box-shadow" },
+  { "language": "css", "type": "fillblank", "question": "To center text, we use the ______ property.", "correctAnswer": "text-align" },
+  { "language": "css", "type": "fillblank", "question": "The stacking order is controlled by the ______ property.", "correctAnswer": "z-index" },
+
+
+  { "language": "css", "type": "poll", "question": "Do you use css daily?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Do you prefer flexbox over grid?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Is css a styling language?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Do you use css animations?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Do you use variables in css?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Is margin the same as padding?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Do you use css frameworks?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Do you prefer external css files?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Have you used css Grid?", "options": ["Yes", "No"] },
+  { "language": "css", "type": "poll", "question": "Do you write responsive css?", "options": ["Yes", "No"] },
+
+
+  { "language": "css", "type": "openended", "question": "What is css?" },
+  { "language": "css", "type": "openended", "question": "Explain the difference between margin and padding." },
+  { "language": "css", "type": "openended", "question": "What are css selectors?" },
+  { "language": "css", "type": "openended", "question": "Explain the box model." },
+  { "language": "css", "type": "openended", "question": "What is flexbox?" },
+  { "language": "css", "type": "openended", "question": "Explain css specificity." },
+  { "language": "css", "type": "openended", "question": "What is a pseudo-class?" },
+  { "language": "css", "type": "openended", "question": "What are css units?" },
+  { "language": "css", "type": "openended", "question": "Explain css Grid." },
+  { "language": "css", "type": "openended", "question": "What is responsive design?" }
+
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which keyword is used to define a function in Python?",
+    "options": ["func", "define", "def", "method"],
+    "correctAnswer": "def"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "What is the correct file extension for Python files?",
+    "options": [".pt", ".py", ".pyt", ".pn"],
+    "correctAnswer": ".py"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which data type is immutable in Python?",
+    "options": ["List", "Dictionary", "Tuple", "Set"],
+    "correctAnswer": "Tuple"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which function is used to get input from the user?",
+    "options": ["scan()", "read()", "input()", "get()"],
+    "correctAnswer": "input()"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "What does the len() function do?",
+    "options": ["Returns type", "Returns length", "Returns value", "Returns index"],
+    "correctAnswer": "Returns length"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which symbol is used to comment a line in Python?",
+    "options": ["//", "#", "--", "/* */"],
+    "correctAnswer": "#"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which data structure stores key-value pairs?",
+    "options": ["List", "Tuple", "Dictionary", "Set"],
+    "correctAnswer": "Dictionary"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which keyword is used to create a loop?",
+    "options": ["for", "loop", "iterate", "repeat"],
+    "correctAnswer": "for"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which operator is used for exponentiation?",
+    "options": ["^", "**", "^^", "exp"],
+    "correctAnswer": "**"
+  },
+  {
+    "language": "Python",
+    "type": "mcq",
+    "question": "Which type of language is Python?",
+    "options": ["Compiled", "Interpreted", "Machine", "Hybrid"],
+    "correctAnswer": "Interpreted"
+  },
+
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "The keyword used to define a function in Python is ____.",
+    "correctAnswer": "def"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "To print output in Python we use the ____ function.",
+    "correctAnswer": "print"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "A collection of key-value pairs in Python is called a ____.",
+    "correctAnswer": "dictionary"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "A variable that cannot be changed is stored in a ____ data type.",
+    "correctAnswer": "tuple"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "To get the number of elements, we use the ____ function.",
+    "correctAnswer": "len"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "The operator for power in Python is ____.",
+    "correctAnswer": "**"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "Loops can be created using the ____ keyword.",
+    "correctAnswer": "for"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "The correct extension for Python files is ____. ",
+    "correctAnswer": ".py"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "The function to take keyboard input is ____.",
+    "correctAnswer": "input"
+  },
+  {
+    "language": "Python",
+    "type": "fillblank",
+    "question": "The data type used for ordered, changeable lists is ____.",
+    "correctAnswer": "list"
+  },
+
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match Python items with their meaning.",
+    "draggableItems": ["list", "dict", "tuple", "set"],
+    "dropTargets": ["ordered", "key-value", "immutable", "unique"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match keyword to purpose.",
+    "draggableItems": ["def", "for", "return", "import"],
+    "dropTargets": ["function", "loop", "output", "library"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match function to use.",
+    "draggableItems": ["len()", "type()", "str()", "int()"],
+    "dropTargets": ["length", "datatype", "string", "integer"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match operator to action.",
+    "draggableItems": ["+", "-", "*", "**"],
+    "dropTargets": ["add", "subtract", "multiply", "power"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match loop type.",
+    "draggableItems": ["for", "while"],
+    "dropTargets": ["loop over range", "loop with condition"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match datatype.",
+    "draggableItems": ["int", "float", "str", "bool"],
+    "dropTargets": ["number", "decimal", "text", "true/false"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match file modes.",
+    "draggableItems": ["r", "w", "a"],
+    "dropTargets": ["read", "write", "append"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match conditions.",
+    "draggableItems": ["if", "elif", "else"],
+    "dropTargets": ["first condition", "second condition", "fallback"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match data structure usage.",
+    "draggableItems": ["list", "tuple"],
+    "dropTargets": ["mutable", "immutable"]
+  },
+  {
+    "language": "Python",
+    "type": "dragdrop",
+    "question": "Match number types.",
+    "draggableItems": ["int", "float"],
+    "dropTargets": ["integer", "decimal"]
+  },
+
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Do you think Python is easy to learn?",
+    "options": ["Yes", "No", "Maybe"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Which Python topic is most important?",
+    "options": ["Loops", "Functions", "Data types"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Which datatype do you use most?",
+    "options": ["List", "Tuple", "Dictionary"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Which loop do you prefer?",
+    "options": ["for", "while"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Do you use VS Code for Python?",
+    "options": ["Yes", "No"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Is Python good for beginners?",
+    "options": ["Yes", "No"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Which module have you used?",
+    "options": ["math", "random", "os"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Preferred learning method?",
+    "options": ["Videos", "Books", "Practice"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Do you like Python syntax?",
+    "options": ["Yes", "No", "Neutral"]
+  },
+  {
+    "language": "Python",
+    "type": "poll",
+    "question": "Which data type is easiest?",
+    "options": ["List", "Tuple", "String"]
+  },
+
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "Explain what a Python list is."
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "What is a function in Python?"
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "Explain the difference between list and tuple."
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "Describe how loops work in Python."
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "What is the purpose of the return statement?"
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "Explain what variables are used for."
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "What is a dictionary in Python?"
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "What are Python comments used for?"
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "Explain the while loop."
+  },
+  {
+    "language": "Python",
+    "type": "openended",
+    "question": "What do you know about Python indentation?"
+  },
+
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the correct keyword for function creation.",
+    "options": ["def", "function", "create"],
+    "correctAnswer": "def"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the immutable datatype.",
+    "options": ["List", "Tuple", "Dictionary"],
+    "correctAnswer": "Tuple"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the correct loop keyword.",
+    "options": ["loop", "for", "iterate"],
+    "correctAnswer": "for"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the correct comment symbol.",
+    "options": ["#", "//", "--"],
+    "correctAnswer": "#"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Choose Python's file extension.",
+    "options": [".pt", ".py", ".p"],
+    "correctAnswer": ".py"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the power operator.",
+    "options": ["^", "**", "%"],
+    "correctAnswer": "**"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Which function gets user input?",
+    "options": ["read()", "scan()", "input()"],
+    "correctAnswer": "input()"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the data structure with key-value pairs.",
+    "options": ["List", "Dictionary", "Tuple"],
+    "correctAnswer": "Dictionary"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the boolean values.",
+    "options": ["True/False", "Yes/No", "1/0"],
+    "correctAnswer": "True/False"
+  },
+  {
+    "language": "Python",
+    "type": "dropdown",
+    "question": "Select the loop that runs until a condition is false.",
+    "options": ["for", "while", "loop"],
+    "correctAnswer": "while"
+  }
+]

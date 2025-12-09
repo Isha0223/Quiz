@@ -1,9 +1,13 @@
 import mongoose from "mongoose";
 
-const feedbackSchema = new mongoose.Schema({
-  text: String,
-  date: String,
+const FeedbackSchema = new mongoose.Schema({
+  user: String,
+  language: String,
+  score: Number,
+  total: Number,
+  percent: Number,
+  feedback: String,
+  date: { type: Date, default: Date.now },
 });
 
-const Feedback = mongoose.model("Feedback", feedbackSchema);
-export default Feedback;
+export default mongoose.model("Feedback", FeedbackSchema);
