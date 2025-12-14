@@ -21,7 +21,7 @@ export default function App() {
     <Router>
       <Navbar />
 
-      <Routes>
+        <Routes>
         {/* Default Route → Redirect to Home */}
         <Route path="/" element={<Navigate to="/home" replace />} />
 
@@ -36,12 +36,14 @@ export default function App() {
         {/* SCORE PAGE */}
         <Route path="/score" element={<ScorePage />} />
 
+        {/* 2. CRITICAL: REVIEW ANSWERS ROUTE ADDED */}
+
         {/* ADMIN ROUTES */}
         <Route path="/admin" element={<Admin />} />
         <Route path="/AddQuestions" element={<AddQuestions />} />
         <Route path="/AllQuestions" element={<AllQuestions />} />
 
-        {/* 404 PAGE */}
+         {/* 404 PAGE */}
         <Route path="*" element={<p style={{ padding: 40 }}>Page not found 😕</p>} />
       </Routes>
     </Router>

@@ -1,140 +1,230 @@
-/* Base Container */
-.score-container {
-  width: 100%;
-  min-height: 100vh;
-  background: #d8e7ff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+/* -------------------------------------------------------------------
+   SCORE PAGE STYLES (ScorePage.css)
+   ------------------------------------------------------------------- */
+
+/* --- 1. Background & Overall Card Layout --- */
+.score-body {
+    /* Full viewport height, gradient background, centered content */
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4f71ec, #17c8e3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    font-family: 'Arial', sans-serif;
+    box-sizing: border-box;
 }
 
-/* Card */
 .score-card {
-  background: #ffffff;
-  width: 350px;
-  padding: 25px;
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(0, 0, 100, 0.15);
-  text-align: center;
+    /* Main container for score and results */
+    width: 95%;
+    max-width: 520px;
+    background: #ffffffd9; /* Semi-transparent white */
+    backdrop-filter: blur(5px); /* Optional: Adds a slight blur effect */
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
 
-/* Score Circle */
+/* --- 2. Score Display Elements --- */
 .score-circle {
-  width: 150px;
-  height: 150px;
-  background: linear-gradient(to bottom, #1e40af, #2563eb);
-  border-radius: 50%;
-  margin: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: pop 0.6s ease;
+    /* Highlighted score area */
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px auto;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #4f71ec; /* Match primary brand color */
 }
 
-.inner-circle {
-  width: 110px;
-  height: 110px;
-  background: #0b2e75;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.score-circle p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #555;
 }
 
-.circle-title {
-  font-size: 13px;
-  color: #d8e7ff;
+.score-circle h2 {
+    font-size: 2.5rem;
+    margin: 5px 0 0 0;
+    font-weight: bold;
 }
 
-.circle-score {
-  color: white;
-  font-size: 25px;
-  font-weight: bold;
+.percent-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #47d764;
+    margin-top: -10px;
+    margin-bottom: 10px;
 }
 
-/* Percent Text */
-.score-percent {
-  margin-top: 15px;
-  font-size: 22px;
-  font-weight: 600;
-  color: #1e3a8a;
+.status-text {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
 }
 
-/* Message */
-.score-message {
-  margin-top: 5px;
-  font-size: 20px;
-  color: #2563eb;
-  font-weight: bold;
+.completed-text {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 25px;
+    line-height: 1.5;
 }
 
-/* Small Text */
-.score-user-text {
-  margin-top: 5px;
-  font-size: 13px;
-  color: #555;
+/* --- 3. Leaderboard Table Styling --- */
+.leaderboard-title {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 600;
 }
 
-/* Progress Bar */
-.progress-bar {
-  width: 100%;
-  height: 12px;
-  background: #e5e7eb;
-  border-radius: 10px;
-  margin-top: 15px;
+.leaderboard-box {
+    margin-bottom: 30px;
+    overflow-x: auto; 
+    border: 1px solid #ddd;
+    border-radius: 8px;
 }
 
-.progress-fill {
-  height: 12px;
-  background: #1d4ed8;
-  border-radius: 10px;
-  transition: width 1s ease;
+.no-records {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 15px;
 }
 
-/* Feedback Box */
-.feedback-box {
-  width: 100%;
-  height: 80px;
-  margin-top: 15px;
-  padding: 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  resize: none;
-  font-size: 14px;
+.leaderboard-table {
+    width: 100%;
+    /* Key properties to remove row space/gaps */
+    border-collapse: collapse; 
+    border-spacing: 0; 
 }
 
-/* Buttons */
-.btn {
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 10px;
-  font-size: 15px;
-  cursor: pointer;
-  border: none;
-  font-weight: 600;
+/* Table Header (Themed) */
+.leaderboard-table thead tr {
+    background: #4f71ec; /* Dark Blue Header */
+    color: white;
+    font-size: 0.9rem;
 }
 
-.submit-btn {
-  background: #2563eb;
-  color: white;
+.leaderboard-table th, 
+.leaderboard-table td {
+    padding: 10px 5px;
+    text-align: center;
+    border-bottom: 1px solid #eee; 
+    font-size: 0.9rem;
 }
 
-.retake-btn {
-  background: #1e3a8a;
-  color: white;
+/* Remove bottom border from the very last row for a cleaner box edge */
+.leaderboard-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.home-btn {
-  background: white;
-  border: 2px solid #2563eb;
-  color: #2563eb;
+/* Column Widths for readability */
+.leaderboard-table th:nth-child(1), 
+.leaderboard-table td:nth-child(1) {
+    width: 15%; /* Position */
 }
 
-/* Animation */
-@keyframes pop {
-  0% { transform: scale(0.5); }
-  100% { transform: scale(1); }
+.leaderboard-table th:nth-child(2), 
+.leaderboard-table td:nth-child(2) {
+    width: 45%; /* Name */
+    text-align: left;
+    padding-left: 10px;
 }
+
+.leaderboard-table th:nth-child(3), 
+.leaderboard-table td:nth-child(3) {
+    width: 20%; /* Points */
+}
+
+.leaderboard-table th:nth-child(4), 
+.leaderboard-table td:nth-child(4) {
+    width: 20%; /* Result */
+}
+
+
+/* Table Body Row Styles */
+.leaderboard-table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.leaderboard-table tbody tr:hover {
+    background-color: #eef4ff; /* Light hover effect */
+}
+
+/* Highlight for the current user's row */
+.current-user-row {
+    background-color: #d8e5ff !important; /* Lighter blue highlight */
+    font-weight: bold;
+    color: #000;
+}
+
+.you-tag {
+    font-weight: normal;
+    color: #4f71ec;
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 0.75rem;
+}
+
+
+/* --- 4. Button Styles --- */
+.btn.small {
+    width: 80%;
+    margin: 10px auto;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.retake-btn { 
+    background: #47d764; 
+    color: white; 
+}
+.retake-btn:hover {
+    background: #39ae53;
+}
+
+.home-btn { 
+    background: #ff5959; 
+    color: white; 
+}
+.home-btn:hover {
+    background: #e64e4e;
+}
+
+/* Review elements (Included for completeness based on original content, though not used in the modified JS) */
+.answers-btn { 
+    background: #7f8c99; 
+    color: white; 
+    margin-bottom: 20px;
+}
+.answers-btn:hover {
+    background: #6c757d;
+}
+
+.review-box {
+    text-align: left;
+    padding: 15px;
+    margin-top: 20px;
+    background: #f3f7fc;
+    border-radius: 10px;
+}
+
+.review-item {
+    margin-bottom: 10px;
+    padding: 5px 0;
+}
+
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }

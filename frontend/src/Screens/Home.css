@@ -4,7 +4,7 @@
     --secondary-color: #ffc107; /* Amber/Gold */
     --text-color: #333;
     --light-text-color: #555;
-    --bg-color-light: #e8e2f3; /* Full page background (Updated) */
+    --bg-color-light: #e8e2f3; /* Full page background (Soft Lavender) */
     --bg-color-dark: #2c3e50; /* Dark Slate for Footer */
     --card-bg: #fff;
     --border-color: #ddd;
@@ -28,8 +28,10 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
 
-    /* 🌟 Normal solid background color */
-    background-color: #12b1dc;  /* soft purple theme */
+    /* --- BACKGROUND CHANGE APPLIED HERE --- */
+    /* Using the variable for the home page background */
+    background-color: var(--bg-color-light); 
+    /* -------------------------------------- */
     
     color: var(--text-color);
 }
@@ -38,6 +40,8 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    /* Ensure the container does not block the background color */
+    background-color: transparent; 
 }
 
 /* --- Navigation Bar --- */

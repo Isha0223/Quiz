@@ -10,6 +10,7 @@
   {"language":"c","type":"mcq","question":"Which of these is NOT a type of inheritance in C++?","options":["Single","Multiple","Hybrid","Virtual"],"correctAnswer":"Virtual","draggableItems":[],"dropTargets":[],"answerType":""},
   {"language":"c","type":"mcq","question":"What will happen if you access an array out of bounds in C++?","options":["Compiler will throw an error","Program will automatically correct it","Undefined behavior may occur","Program will stop immediately"],"correctAnswer":"Undefined behavior may occur","draggableItems":[],"dropTargets":[],"answerType":""},
 
+  
   {"language":"c","type":"fillblank","question":"The keyword used to define templates in C++ is ______.","options":[],"correctAnswer":"template","draggableItems":[],"dropTargets":[],"answerType":"text"},
   {"language":"c","type":"fillblank","question":"A reference in C++ is safer because it cannot be ______.","options":[],"correctAnswer":"null","draggableItems":[],"dropTargets":[],"answerType":"text"},
   {"language":"c","type":"fillblank","question":"Polymorphism allows an object to take many ______.","options":[],"correctAnswer":"forms","draggableItems":[],"dropTargets":[],"answerType":"text"},

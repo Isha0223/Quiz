@@ -36,8 +36,9 @@ export default function Admin() {
         <div className="admin-buttons">
           <button onClick={() => navigate("/AddQuestions")}>➕ Add Questions</button>
           <button onClick={() => navigate("/AllQuestions")}>📄 View All Questions</button>
-          <button onClick={() => navigate("/Select")}>👤 Switch to User Mode</button>
 
+          {/* Removed Switch to User Mode */}
+          
           <button
             className="logout-btn"
             onClick={() => {

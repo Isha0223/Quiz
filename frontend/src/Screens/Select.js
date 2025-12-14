@@ -5,26 +5,17 @@ import "./Select.css";
 export default function Select() {
   const navigate = useNavigate();
 
-  // -----------------------------
-  // 🟦 LANGUAGES
-  // -----------------------------
+  // ----------------------------- LANGUAGES
   const LANGUAGES = [
     { name: "HTML", icon: "🌐", key: "html", iconClass: "icon-html" },
     { name: "CSS", icon: "🎨", key: "css", iconClass: "icon-css" },
-    {
-      name: "JavaScript",
-      icon: "💛",
-      key: "javascript",
-      iconClass: "icon-js",
-    },
+    { name: "JavaScript", icon: "💛", key: "javascript", iconClass: "icon-js" },
     { name: "Python", icon: "🐍", key: "python", iconClass: "icon-python" },
     { name: "Java", icon: "☕", key: "java", iconClass: "icon-java" },
     { name: "C", icon: "🔵", key: "c", iconClass: "icon-c" },
   ];
 
-  // -----------------------------
-  // 🟩 QUESTION TYPES (POLL REMOVED)
-  // -----------------------------
+  // ----------------------------- QUESTION TYPES
   const QUESTION_TYPES = [
     { label: "Fill in the blank", value: "fillblank" },
     { label: "Multiple choice", value: "mcq" },
@@ -34,46 +25,24 @@ export default function Select() {
   const [selectedLang, setSelectedLang] = useState(null);
   const [selectedType, setSelectedType] = useState(null);
 
-  // -----------------------------
-  // 🟨 PREVIEW BOXES (NO POLL)
-  // -----------------------------
-  const PREVIEW_COMPONENTS = {
-    fillblank: (
-      <div className="preview-card p-3 text-center">
-        <h3>Fill in the blank</h3>
-        <p>
-          console.log(<span className="blank">______</span>);
-        </p>
-      </div>
-    ),
-
-    mcq: (
-      <div className="preview-card p-3">
-        <h3>Select the correct option</h3>
-        <label><input type="radio" /> Option A</label><br />
-        <label><input type="radio" /> Option B</label><br />
-        <label><input type="radio" /> Option C</label>
-      </div>
-    ),
-
-    openended: (
-      <textarea
-        className="form-control p-3"
-        placeholder="Write your answer..."
-        rows="3"
-      />
-    ),
-  };
-
-  // -----------------------------
-  // 🚀 START QUIZ HANDLER
-  // -----------------------------
+  // ----------------------------- START BUTTON
   const handleStart = () => {
     if (!selectedLang || !selectedType) {
       alert("Please select both Language and Question Type");
       return;
     }
 
+    // SAVE TO LOCAL STORAGE (for ScorePage)
+    localStorage.setItem("selectedLanguageName", selectedLang.name);
+    localStorage.setItem("selectedLanguageKey", selectedLang.key);
+
+    localStorage.setItem("selectedType", selectedType);
+    localStorage.setItem(
+      "selectedTypeLabel",
+      QUESTION_TYPES.find((t) => t.value === selectedType)?.label
+    );
+
+    // Navigate to quiz route
     navigate(`/quiz/${selectedLang.key}/${selectedType}`);
   };
 
@@ -132,19 +101,6 @@ export default function Select() {
             </p>
           ) : (
             <p className="selected-msg-muted">Please select a question type</p>
-          )}
-        </div>
-
-        {/* ---------------- PREVIEW SECTION ---------------- */}
-        <h2 className="text-center mt-5 mb-4">Preview</h2>
-
-        <div className="preview-section">
-          {selectedType ? (
-            PREVIEW_COMPONENTS[selectedType]
-          ) : (
-            <p className="text-center text-muted">
-              Select a type to preview...
-            </p>
           )}
         </div>
 
