@@ -16,34 +16,43 @@ export default function AdminPage() {
   const CATEGORIES = ["HTML", "CSS", "JavaScript", "Python", "C", "Java"];
   const TYPES = ["Multiple Choice", "Fill in the Blank", "Open Ended", "Poll"];
 
-  // Fetch all questions
+  // ------------------------------------
+  // 🔁 FETCH QUESTIONS (REUSABLE)
+  // ------------------------------------
+  const fetchQuestions = async () => {
+    try {
+      setLoading(true);
+      const res = await fetch("/api/admin/questions");
+      const data = await res.json();
+      setQuestions(data);
+      setLoading(false);
+    } catch (err) {
+      console.log("Error fetching questions", err);
+      setLoading(false);
+    }
+  };
+
+  // Load questions on page load
   useEffect(() => {
-    const loadQuestions = async () => {
-      try {
-        const res = await fetch("/api/admin/questions");
-        const data = await res.json();
-        setQuestions(data);
-        setLoading(false);
-      } catch (err) {
-        console.log("Error fetching questions", err);
-      }
-    };
-    loadQuestions();
+    fetchQuestions();
   }, []);
 
-  // Handle input changes
+  // ------------------------------------
+  // FORM HANDLERS
+  // ------------------------------------
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Handle options
   const handleOptionChange = (index, value) => {
     const updated = [...form.options];
     updated[index] = value;
     setForm({ ...form, options: updated });
   };
 
-  // Submit question
+  // ------------------------------------
+  // ADD QUESTION
+  // ------------------------------------
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -59,10 +68,12 @@ export default function AdminPage() {
         body: JSON.stringify(form),
       });
 
-      const data = await res.json();
+      if (!res.ok) throw new Error("Failed");
+
       alert("Question added successfully!");
 
-      setQuestions([...questions, data]);
+      // 🔥 Reload questions from backend
+      fetchQuestions();
 
       // Reset form
       setForm({
@@ -73,24 +84,34 @@ export default function AdminPage() {
         type: "",
       });
     } catch (err) {
-      console.log("Error adding question:", err);
+      alert("Error saving question");
     }
   };
 
-  // Delete question
+  // ------------------------------------
+  // DELETE QUESTION
+  // ------------------------------------
   const deleteQuestion = async (id) => {
     if (!window.confirm("Delete this question?")) return;
 
-    await fetch(`/api/admin/delete/${id}`, { method: "DELETE" });
+    try {
+      await fetch(`/api/admin/delete/${id}`, { method: "DELETE" });
 
-    setQuestions(questions.filter((q) => q._id !== id));
+      // 🔥 Reload questions from backend
+      fetchQuestions();
+    } catch (err) {
+      alert("Error deleting question");
+    }
   };
 
+  // ------------------------------------
+  // UI
+  // ------------------------------------
   return (
     <div className="admin-container">
       <h1 className="admin-title">Admin Dashboard</h1>
 
-      {/* Add Question Form */}
+      {/* ---------------- ADD QUESTION ---------------- */}
       <div className="admin-card">
         <h2>Add New Question</h2>
 
@@ -106,20 +127,32 @@ export default function AdminPage() {
           <div className="row">
             <div>
               <label>Category</label>
-              <select name="category" value={form.category} onChange={handleChange}>
+              <select
+                name="category"
+                value={form.category}
+                onChange={handleChange}
+              >
                 <option value="">Select</option>
                 {CATEGORIES.map((c) => (
-                  <option key={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div>
               <label>Type</label>
-              <select name="type" value={form.type} onChange={handleChange}>
+              <select
+                name="type"
+                value={form.type}
+                onChange={handleChange}
+              >
                 <option value="">Select</option>
                 {TYPES.map((t) => (
-                  <option key={t}>{t}</option>
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
                 ))}
               </select>
             </div>
@@ -153,7 +186,7 @@ export default function AdminPage() {
         </form>
       </div>
 
-      {/* Show Questions */}
+      {/* ---------------- VIEW QUESTIONS ---------------- */}
       <div className="admin-card">
         <h2>All Questions</h2>
 
@@ -165,10 +198,12 @@ export default function AdminPage() {
           <div className="question-list">
             {questions.map((q) => (
               <div key={q._id} className="question-item">
-                <p><strong>Q:</strong> {q.question}</p>
                 <p>
-                  <strong>Category:</strong> {q.category} | <strong>Type:</strong>{" "}
-                  {q.type}
+                  <strong>Q:</strong> {q.question}
+                </p>
+                <p>
+                  <strong>Category:</strong> {q.category} |{" "}
+                  <strong>Type:</strong> {q.type}
                 </p>
                 <button
                   className="btn-delete"

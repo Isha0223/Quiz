@@ -40,8 +40,8 @@ export default function App() {
 
         {/* ADMIN ROUTES */}
         <Route path="/admin" element={<Admin />} />
-        <Route path="/AddQuestions" element={<AddQuestions />} />
-        <Route path="/AllQuestions" element={<AllQuestions />} />
+        <Route path="/admin/add" element={<AddQuestions />} />
+        <Route path="/admin/view" element={<AllQuestions />} />
 
          {/* 404 PAGE */}
         <Route path="*" element={<p style={{ padding: 40 }}>Page not found 😕</p>} />

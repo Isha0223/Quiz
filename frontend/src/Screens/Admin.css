@@ -1,108 +1,76 @@
-/* --- Admin Page Container --- */
-.admin-container {
-  width: 100%;
-  min-height: 100vh;
-  padding: 40px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  background: #f4f6fc;
-  font-family: "Poppins", sans-serif;
-}
-
-/* --- Title --- */
-.admin-title {
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 32px;
-  font-weight: 700;
-  color: #4a00e0;
-}
-
-/* --- Card Styling --- */
-.admin-card {
+/* ================= MAIN WRAPPER ================= */
+.admin {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 30px 28px;
   background: #ffffff;
-  width: 90%;
-  max-width: 700px;
-  padding: 30px;
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.admin-card h2 {
-  font-size: 26px;
-  margin-bottom: 5px;
-  color: #333;
-}
-
-.admin-card p {
-  font-size: 15px;
-  margin-bottom: 20px;
-  color: #666;
-}
-
-/* --- Section Headings --- */
-.admin-card h3 {
-  margin-top: 20px;
+/* ================= TITLE ================= */
+.admin h2 {
   margin-bottom: 10px;
-  font-size: 20px;
-  color: #444;
+  font-size: 26px;
+  color: #1e293b;
 }
 
-/* --- Grid Button Container --- */
-.grid-box {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 15px;
+/* ================= SUBTEXT ================= */
+.admin p {
   margin-bottom: 25px;
+  font-size: 15px;
+  color: #475569;
 }
 
-/* --- Buttons --- */
-.grid-btn {
-  padding: 10px;
-  border: none;
+/* ================= BUTTONS ================= */
+.admin button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
   border-radius: 10px;
-  background: #6a00ff;
-  color: white;
+  border: none;
   cursor: pointer;
   font-size: 15px;
-  transition: 0.25s ease;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
-.grid-btn:hover {
-  background: #4a00cc;
-  transform: translateY(-3px);
-}
-
-/* --- Admin Action Buttons --- */
-.admin-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.admin-buttons button {
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  background: #0088ff;
+/* ADD */
+.admin button:nth-child(3) {
+  background: #22c55e;
   color: white;
-  cursor: pointer;
-  transition: 0.2s ease;
 }
 
-.admin-buttons button:hover {
-  background: #006dd6;
-  transform: scale(1.02);
+.admin button:nth-child(3):hover {
+  background: #16a34a;
 }
 
-/* --- Logout Button (Red) --- */
-.logout-btn {
-  background: #ff3b3b !important;
+/* VIEW */
+.admin button:nth-child(4) {
+  background: #3b82f6;
+  color: white;
 }
 
-.logout-btn:hover {
-  background: #d62828 !important;
+.admin button:nth-child(4):hover {
+  background: #2563eb;
+}
+
+/* LOGOUT */
+.admin button:nth-child(5) {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin button:nth-child(5):hover {
+  background: #fecaca;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 480px) {
+  .admin {
+    margin: 40px 16px;
+    padding: 24px;
+  }
 }

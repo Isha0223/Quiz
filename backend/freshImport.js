@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import mongoose from "mongoose";
-import Question from "./models/Question.js"; // adjust path if needed
+import Question from "../models/Question.js"; // adjust path if needed
 
 const DATA_FOLDER = "./data";
 

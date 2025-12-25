@@ -1,66 +1,106 @@
-import { useEffect, useState } from "react";
-import "./AllQuestions.css";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import './AllQuestions.css';
 
-export default function AllQuestions() {
+export default function AdminViewQuestions() {
   const [questions, setQuestions] = useState([]);
+  const navigate = useNavigate();
 
+  /* LOAD QUESTIONS ON PAGE LOAD */
   useEffect(() => {
-    // Replace this with MongoDB fetch later
-    const sampleData = [
-      {
-        language: "Python",
-        type: "MCQ",
-        question: "Which function prints output?",
-        options: ["echo()", "say()", "print()", "display()"],
-        correctAnswer: "print()",
-      },
-      {
-        language: "HTML",
-        type: "Open Ended",
-        question: "What does <p> stand for?",
-        correctAnswer: "Paragraph",
-      },
-    ];
-
-    setQuestions(sampleData);
+    loadQuestions();
   }, []);
 
+  const loadQuestions = () => {
+    const storedQuestions =
+      JSON.parse(localStorage.getItem("quizQuestions")) || [];
+    setQuestions(storedQuestions);
+  };
+
+  /* DELETE QUESTION */
+  const deleteQuestion = id => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this question?"
+    );
+    if (!confirmDelete) return;
+
+    const updatedQuestions = questions.filter(q => q.id !== id);
+    localStorage.setItem(
+      "quizQuestions",
+      JSON.stringify(updatedQuestions)
+    );
+    setQuestions(updatedQuestions);
+  };
+
+  /* EDIT QUESTION */
+  const editQuestion = id => {
+    navigate(`/admin/edit/${id}`);
+  };
+
   return (
-    <div className="all-container">
-      <h2>All Questions</h2>
+    <div style={{ padding: 20 }}>
+      <h2>📄 All Questions</h2>
 
-      <div className="question-list">
-        {questions.map((q, index) => (
-          <div className="question-card" key={index}>
-            <h3>
-              {index + 1}. {q.question}
-            </h3>
+      {questions.length === 0 && (
+        <p>No questions added yet.</p>
+      )}
 
-            <p>
-              <strong>Language:</strong> {q.language}
-            </p>
+      {questions.map(q => (
+        <div
+          key={q.id}
+          style={{
+            border: "1px solid #d1d5db",
+            borderRadius: 8,
+            padding: 15,
+            marginBottom: 15,
+            background: "#f9fafb"
+          }}
+        >
+          <p>
+            <strong>Language:</strong> {q.language} |{" "}
+            <strong>Type:</strong> {q.type}
+          </p>
 
-            <p>
-              <strong>Type:</strong> {q.type}
-            </p>
+          <p>
+            <strong>Question:</strong> {q.question}
+          </p>
 
-            {q.options && q.options.length > 0 && (
-              <div>
-                <strong>Options:</strong>
-                <ul>
-                  {q.options.map((op, i) => (
-                    <li key={i}>{op}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          {q.options && q.options.length > 0 && (
+            <ul>
+              {q.options.map((opt, index) => (
+                <li key={index}>{opt}</li>
+              ))}
+            </ul>
+          )}
 
-            <p>
-              <strong>Correct Answer:</strong> {q.correctAnswer}
-            </p>
-          </div>
-        ))}
-      </div>
+          <p>
+            <strong>Correct Answer:</strong>{" "}
+            {q.correctAnswer}
+          </p>
+
+          <button
+            onClick={() => editQuestion(q.id)}
+            style={{
+              padding: "6px 12px",
+              marginRight: 10,
+              cursor: "pointer"
+            }}
+          >
+            ✏️ Edit
+          </button>
+
+          <button
+            onClick={() => deleteQuestion(q.id)}
+            style={{
+              padding: "6px 12px",
+              cursor: "pointer",
+              color: "red"
+            }}
+          >
+            🗑️ Delete
+          </button>
+        </div>
+      ))}
     </div>
   );
 }

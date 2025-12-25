@@ -1,109 +1,104 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import "./AddQuestions.css";
 
-export default function AddQuestions() {
-  const [language, setLanguage] = useState("");
-  const [type, setType] = useState("");
+export default function AdminAddQuestion() {
+  const [language, setLanguage] = useState("HTML");
+  const [type, setType] = useState("MCQ");
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState(["", "", "", ""]);
-  const [correctAnswer, setCorrectAnswer] = useState("");
+  const [correct, setCorrect] = useState("");
 
-  const languages = ["HTML", "CSS", "JavaScript", "Python", "C", "Java"];
-  const types = ["MCQ", "Fill in the Blank", "Open Ended"];
-
-  const handleSubmit = () => {
-    if (!language || !type || !question) {
-      alert("Please fill all required fields!");
+  const saveQuestion = () => {
+    if (!question) {
+      alert("Question is required");
       return;
     }
 
-    const data = {
+    const stored =
+      JSON.parse(localStorage.getItem("quizQuestions")) || [];
+
+    const newQuestion = {
+      id: Date.now(),
       language,
       type,
       question,
       options: type === "MCQ" ? options : [],
-      correctAnswer,
+      correctAnswer:
+        type === "Open Ended" ? "" : correct
     };
 
-    console.log("Saving Question:", data);
+    stored.push(newQuestion);
+    localStorage.setItem(
+      "quizQuestions",
+      JSON.stringify(stored)
+    );
 
-    alert("Question Added Successfully!");
-    
-    // Reset
-    setLanguage("");
-    setType("");
+    alert("Question Added Successfully ✅");
+
     setQuestion("");
     setOptions(["", "", "", ""]);
-    setCorrectAnswer("");
+    setCorrect("");
   };
 
   return (
-    <div className="add-container">
-      <h2>Add a New Question</h2>
+    <div className="admin-add">
+      <h2>➕ Add Question</h2>
 
-      <label>Language:</label>
-      <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-        <option value="">Select Language</option>
-        {languages.map((lang) => (
-          <option key={lang}>{lang}</option>
-        ))}
+      {/* LANGUAGE */}
+      <select
+        value={language}
+        onChange={e => setLanguage(e.target.value)}
+      >
+        <option>HTML</option>
+        <option>CSS</option>
+        <option>JavaScript</option>
+        <option>Python</option>
+        <option>C</option>
+        <option>Java</option>
       </select>
 
-      <label>Question Type:</label>
-      <select value={type} onChange={(e) => setType(e.target.value)}>
-        <option value="">Select Type</option>
-        {types.map((t) => (
-          <option key={t}>{t}</option>
-        ))}
+      {/* TYPE */}
+      <select
+        value={type}
+        onChange={e => setType(e.target.value)}
+      >
+        <option>MCQ</option>
+        <option>Fill in the Blank</option>
+        <option>Open Ended</option>
       </select>
 
-      <label>Question:</label>
-      <textarea
+      {/* QUESTION */}
+      <input
+        placeholder="Enter Question"
         value={question}
-        placeholder="Enter your question"
-        onChange={(e) => setQuestion(e.target.value)}
+        onChange={e => setQuestion(e.target.value)}
       />
 
-      {type === "MCQ" && (
-        <>
-          <label>Options:</label>
-          {options.map((op, index) => (
-            <input
-              key={index}
-              type="text"
-              placeholder={`Option ${index + 1}`}
-              value={op}
-              onChange={(e) => {
-                const newOptions = [...options];
-                newOptions[index] = e.target.value;
-                setOptions(newOptions);
-              }}
-            />
-          ))}
-
-          <label>Correct Answer:</label>
+      {/* MCQ OPTIONS */}
+      {type === "MCQ" &&
+        options.map((op, i) => (
           <input
-            type="text"
-            value={correctAnswer}
-            onChange={(e) => setCorrectAnswer(e.target.value)}
-            placeholder="Correct option"
+            key={i}
+            placeholder={`Option ${i + 1}`}
+            value={op}
+            onChange={e => {
+              const copy = [...options];
+              copy[i] = e.target.value;
+              setOptions(copy);
+            }}
           />
-        </>
+        ))}
+
+      {/* CORRECT ANSWER */}
+      {type !== "Open Ended" && (
+        <input
+          placeholder="Correct Answer"
+          value={correct}
+          onChange={e => setCorrect(e.target.value)}
+        />
       )}
 
-      {type !== "MCQ" && (
-        <>
-          <label>Correct Answer:</label>
-          <input
-            type="text"
-            value={correctAnswer}
-            onChange={(e) => setCorrectAnswer(e.target.value)}
-            placeholder="Correct answer"
-          />
-        </>
-      )}
-
-      <button className="save-btn" onClick={handleSubmit}>
+      <button onClick={saveQuestion}>
         Save Question
       </button>
     </div>

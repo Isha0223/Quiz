@@ -1,55 +1,114 @@
-/* ALL QUESTIONS PAGE */
-
-.all-container {
-  width: 85%;
+/* ================= PAGE ================= */
+.admin-questions-container {
   max-width: 900px;
   margin: 40px auto;
   padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.all-container h2 {
+/* ================= TITLE ================= */
+.admin-questions-container h2 {
   text-align: center;
-  color: #6a0dad;
-  font-size: 30px;
+  margin-bottom: 25px;
+  color: #1e293b;
+  font-size: 26px;
 }
 
-.question-list {
-  margin-top: 25px;
-}
-
+/* ================= QUESTION CARD ================= */
 .question-card {
   background: #ffffff;
-  padding: 20px;
-  border-radius: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 0 12px rgba(0,0,0,0.08);
-  transition: 0.3s;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
 }
 
-.question-card:hover {
-  transform: scale(1.01);
-  box-shadow: 0 0 18px rgba(0,0,0,0.12);
+/* META INFO */
+.question-meta {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 8px;
 }
 
-.question-card h3 {
-  color: #333;
-  font-size: 20px;
+/* QUESTION TEXT */
+.question-text {
+  font-size: 16px;
+  color: #0f172a;
+  margin-bottom: 10px;
+  font-weight: 600;
 }
 
-.question-card p {
-  margin: 8px 0;
-  color: #555;
+/* OPTIONS */
+.options-list {
+  margin-left: 18px;
+  margin-bottom: 10px;
 }
 
-.question-card strong {
-  color: #6a0dad;
-}
-
-.question-card ul {
-  margin: 8px 0 10px 25px;
-  color: #444;
-}
-
-.question-card li {
+.options-list li {
+  font-size: 15px;
+  color: #334155;
   margin-bottom: 4px;
+}
+
+/* CORRECT ANSWER */
+.correct-answer {
+  font-size: 14px;
+  color: #15803d;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* ================= BUTTONS ================= */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* EDIT BUTTON */
+.btn-edit {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-edit:hover {
+  background: #2563eb;
+}
+
+/* DELETE BUTTON */
+.btn-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background: #fecaca;
+}
+
+/* ================= EMPTY TEXT ================= */
+.no-data {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+  .question-card {
+    padding: 14px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
 }

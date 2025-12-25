@@ -7,6 +7,8 @@ export default function QuizPage() {
   const { language, type } = useParams();
   const navigate = useNavigate();
 
+  const fixedType = type.toLowerCase(); // mcq | fillblank | openended
+
   const [questions, setQuestions] = useState([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState(null);
@@ -14,212 +16,184 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
-  const userAnswers = JSON.parse(localStorage.getItem("tempUserAnswers")) || [];
-  const correctAnswers = JSON.parse(localStorage.getItem("tempCorrectAnswers")) || [];
+  // ✅ answers stored in state (ESLint-safe)
+  const [userAnswers, setUserAnswers] = useState([]);
+  const [correctAnswers, setCorrectAnswers] = useState([]);
 
   const current = questions[index];
   const isLast = index === questions.length - 1;
 
-  const fixedType = type.toLowerCase();
+  /* ================= SAVE QUIZ META ================= */
+  useEffect(() => {
+    localStorage.setItem("quizLanguage", language);
+    localStorage.setItem("quizType", fixedType);
 
-  /* -----------------------------------------------------
-      FETCH QUESTIONS FROM BACKEND
-  ----------------------------------------------------- */
+    // reset previous quiz data
+    localStorage.removeItem("score");
+    localStorage.removeItem("totalQuestions");
+    localStorage.removeItem("tempUserAnswers");
+    localStorage.removeItem("tempCorrectAnswers");
+  }, [language, fixedType]);
+
+  /* ================= FETCH QUESTIONS ================= */
   useEffect(() => {
     setIsLoading(true);
     setQuestions([]);
     setIndex(0);
     setScore(0);
+    setSelected(null);
+    setUserInput("");
+    setUserAnswers([]);
+    setCorrectAnswers([]);
 
     fetch(
       `http://localhost:5000/api/questions?language=${language}&type=${fixedType}`
     )
-      .then((res) => res.json())
-      .then((data) => {
-        setQuestions(data.questions || []);
-      })
-      .catch(() => alert("Server Error"))
+      .then(res => res.json())
+      .then(data => setQuestions(data?.questions || []))
+      .catch(() => setQuestions([]))
       .finally(() => setIsLoading(false));
   }, [language, fixedType]);
 
-  /* -----------------------------------------------------
-      SAVE ANSWER & MOVE NEXT
-  ----------------------------------------------------- */
-  const handleSubmitAnswer = () => {
+  /* ================= RESTORE ANSWER (PREV/NEXT) ================= */
+  useEffect(() => {
     if (!current) return;
 
-    let answer = selected ?? userInput;
-    if (!answer) return;
+    const saved = userAnswers[index];
 
-    const correct = current.correctAnswer
-      ?.toString()
-      .trim()
-      .toLowerCase();
+    if (current.type === "mcq") {
+      setSelected(saved || null);
+      setUserInput("");
+    } else {
+      setUserInput(saved || "");
+      setSelected(null);
+    }
+  }, [index, current, userAnswers]);
 
-    const user = answer.toString().trim().toLowerCase();
+  /* ================= SAVE ANSWER ================= */
+  const saveAnswer = () => {
+    const answer = selected ?? userInput.trim();
+    if (!answer) return false;
 
-    // Save correct answer
-    correctAnswers[index] = current.correctAnswer;
-    localStorage.setItem("tempCorrectAnswers", JSON.stringify(correctAnswers));
+    const updatedUser = [...userAnswers];
+    const updatedCorrect = [...correctAnswers];
 
-    // Save user answer
-    userAnswers[index] = answer;
-    localStorage.setItem("tempUserAnswers", JSON.stringify(userAnswers));
+    updatedUser[index] = answer;
+    updatedCorrect[index] = current.correctAnswer;
 
-    // Score (only for MCQ & FillBlank)
-    if (current.type !== "openended" && current.type !== "poll") {
-      if (user === correct) {
-        setScore((prev) => prev + 1);
-      }
+    setUserAnswers(updatedUser);
+    setCorrectAnswers(updatedCorrect);
+
+    localStorage.setItem(
+      "tempUserAnswers",
+      JSON.stringify(updatedUser)
+    );
+    localStorage.setItem(
+      "tempCorrectAnswers",
+      JSON.stringify(updatedCorrect)
+    );
+
+    if (
+      current.type !== "openended" &&
+      answer.toLowerCase() ===
+        current.correctAnswer.toLowerCase()
+    ) {
+      setScore(p => p + 1);
     }
 
-    goNext();
+    return true;
   };
 
-  /* -----------------------------------------------------
-      NEXT QUESTION
-  ----------------------------------------------------- */
+  /* ================= NAVIGATION ================= */
   const goNext = () => {
-    if (isLast) return finishQuiz();
-
-    setSelected(null);
-    setUserInput("");
-    setIndex((p) => p + 1);
+    if (!saveAnswer()) return;
+    setIndex(p => p + 1);
   };
 
-  /* -----------------------------------------------------
-      PREVIOUS QUESTION
-  ----------------------------------------------------- */
   const goPrev = () => {
     if (index === 0) return;
-
-    setIndex((p) => p - 1);
-    setSelected(null);
-    setUserInput("");
+    setIndex(p => p - 1);
   };
 
-  /* -----------------------------------------------------
-      FINISH QUIZ (SAVE EVERYTHING)
-  ----------------------------------------------------- */
+  /* ================= FINISH ================= */
   const finishQuiz = () => {
+    saveAnswer();
+
     localStorage.setItem("score", score);
-    localStorage.setItem("totalQuestions", questions.length);
-    localStorage.setItem("userAnswers", JSON.stringify(userAnswers));
-    localStorage.setItem("correctAnswers", JSON.stringify(correctAnswers));
-    localStorage.removeItem("tempUserAnswers");
-    localStorage.removeItem("tempCorrectAnswers");
-
-    // Leaderboard update
-    const username = localStorage.getItem("userName") || "User";
-    const percentage = Math.round((score / questions.length) * 100);
-
-    const leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
-
-    leaderboard.push({
-      name: username,
-      score: score,
-      percent: percentage,
-    });
-
-    localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+    localStorage.setItem(
+      "totalQuestions",
+      questions.length
+    );
+    localStorage.setItem(
+      "userAnswers",
+      JSON.stringify(userAnswers)
+    );
+    localStorage.setItem(
+      "correctAnswers",
+      JSON.stringify(correctAnswers)
+    );
 
     navigate("/score");
   };
 
-  /* -----------------------------------------------------
-      UI STATES
-  ----------------------------------------------------- */
+  /* ================= UI STATES ================= */
+  if (isLoading) return <h2 className="loading">Loading...</h2>;
+  if (!questions.length)
+    return <h2>No questions available</h2>;
 
-  if (isLoading)
-    return (
-      <div className="quiz-loading">
-        <h1>Loading...</h1>
-        <p>Fetching {language} / {fixedType} questions...</p>
-      </div>
-    );
-
-  if (questions.length === 0)
-    return (
-      <div className="quiz-no-data">
-        <h1>No Questions Found 😥</h1>
-        <p>No {fixedType} questions found for {language}.</p>
-        <button className="btn-back" onClick={() => navigate("/select")}>
-          Go Back
-        </button>
-      </div>
-    );
-
-  /* -----------------------------------------------------
-      MAIN QUIZ UI
-  ----------------------------------------------------- */
+  /* ================= UI ================= */
   return (
-    <div className="quiz-container">
-      <h2 className="quiz-title">
-        {language.toUpperCase()} • {fixedType.toUpperCase()}
-      </h2>
+    <div className="quiz-page">
+      <div className="quiz-container">
+        <h2 className="quiz-title">
+          {language.toUpperCase()} •{" "}
+          {fixedType.toUpperCase()}
+        </h2>
 
-      <div className="quiz-card">
         <h3 className="quiz-question">
-          Q{index + 1}: {current.question}
+          Q{index + 1}. {current.question}
         </h3>
 
-        {/* ---------- MCQ ---------- */}
+        {/* ===== MCQ ===== */}
         {current.type === "mcq" &&
-          current.options?.map((option, i) => {
-            let style = "quiz-option";
-            if (selected !== null) {
-              if (option === current.correctAnswer) style += " correct";
-              else if (option === selected) style += " wrong";
-            }
-
-            return (
-              <button
-                key={i}
-                className={style}
-                disabled={selected !== null}
-                onClick={() => selected === null && setSelected(option)}
-              >
-                {option}
-              </button>
-            );
-          })}
-
-        {/* ---------- Fill in Blank ---------- */}
-        {current.type === "fillblank" && (
-          <input
-            className="quiz-input"
-            placeholder="Enter your answer..."
-            value={userInput}
-            onChange={(e) => setUserInput(e.target.value)}
-          />
-        )}
-
-        {/* ---------- Open Ended ---------- */}
-        {current.type === "openended" && (
-          <textarea
-            className="quiz-textarea"
-            placeholder="Write your answer..."
-            value={userInput}
-            onChange={(e) => setUserInput(e.target.value)}
-          ></textarea>
-        )}
-
-        {/* ---------- Poll ---------- */}
-        {current.type === "poll" &&
-          current.options?.map((opt, i) => (
+          current.options.map((opt, i) => (
             <button
               key={i}
-              className={`quiz-option ${selected === opt ? "selected" : ""}`}
+              className={`quiz-option ${
+                selected === opt ? "selected" : ""
+              }`}
               onClick={() => setSelected(opt)}
             >
               {opt}
             </button>
           ))}
 
-        {/* ---------- Navigation ---------- */}
-        <div className="quiz-navigation">
+        {/* ===== FILL BLANK ===== */}
+        {current.type === "fillblank" && (
+          <input
+            className="quiz-input"
+            placeholder="Type your answer..."
+            value={userInput}
+            onChange={e =>
+              setUserInput(e.target.value)
+            }
+          />
+        )}
+
+        {/* ===== OPEN ENDED ===== */}
+        {current.type === "openended" && (
+          <textarea
+            className="quiz-textarea"
+            placeholder="Write your answer..."
+            value={userInput}
+            onChange={e =>
+              setUserInput(e.target.value)
+            }
+          />
+        )}
+
+        <div className="quiz-nav">
           <button
-            className="btn-prev"
             disabled={index === 0}
             onClick={goPrev}
           >
@@ -227,22 +201,16 @@ export default function QuizPage() {
           </button>
 
           <button
-            className="btn-next"
-            onClick={handleSubmitAnswer}
-            disabled={
-              current.type === "mcq" ? selected === null : userInput.trim() === ""
-            }
+            onClick={isLast ? finishQuiz : goNext}
           >
             {isLast ? "Submit Quiz" : "Next →"}
           </button>
         </div>
 
-        <div className="quiz-footer">
-          <p className="quiz-counter">
-            Question {index + 1} / {questions.length}
-          </p>
-          <p className="quiz-score">Score: {score}</p>
-        </div>
+        <p className="quiz-footer">
+          Question {index + 1}/{questions.length} | Score:{" "}
+          {score}
+        </p>
       </div>
     </div>
   );

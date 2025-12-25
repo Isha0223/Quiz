@@ -2,32 +2,32 @@ import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Home.css";
 
-// --- Data ---
+/* ================= DATA ================= */
 const FAQ_DATA = [
   {
     question: "Is Coding Quiz Hub free to use?",
     answer:
-      "Yes, the basic practice and quiz features are completely free for all users. We may offer premium features or content in the future."
+      "Yes, the basic practice and quiz features are completely free for all users."
   },
   {
     question: "What kind of questions can I add to my quiz?",
     answer:
-      "You can create quizzes using a variety of formats including Fill in the Blank, Multiple Choice, and Open Ended questions across 6 programming languages."
+      "You can create Fill in the Blank, Multiple Choice, and Open Ended questions."
   },
   {
     question: "How can participants join my quiz?",
     answer:
-      "Participants can join a quiz by entering a unique game code provided by the quiz host on the 'Join Quiz' page. They will need to sign up or log in first."
+      "Participants join using a unique quiz code provided by the host."
   },
   {
-    question: "How can I grade an online quiz on Coding Quiz Hub?",
+    question: "How can I grade an online quiz?",
     answer:
-      "Multiple Choice and Fill in the Blank questions are graded automatically. Open Ended questions must be graded manually by the quiz host."
+      "Objective questions are graded automatically."
   },
   {
-    question: "Where can I find the results of my quiz?",
+    question: "Where can I see quiz results?",
     answer:
-      "Quiz results and reports are available in the 'My Quizzes' or 'Dashboard' section after the quiz ends."
+      "Results are available in the Dashboard."
   }
 ];
 
@@ -40,22 +40,20 @@ const LANGUAGES = [
   { name: "C", key: "c" },
 ];
 
-// ❌ Poll removed
 const QUESTION_TYPES = [
   "Fill in the blank",
   "Multiple choice",
   "Open ended",
 ];
 
-// --- FAQ ITEM COMPONENT ---
+/* ================= FAQ ITEM ================= */
 function FAQItem({ question, answer, isActive, onClick }) {
   return (
     <div className="faq-item">
       <div className="faq-question" onClick={onClick}>
         <span>{question}</span>
-        <span className="faq-icon">{isActive ? "∧" : "∨"}</span>
+        <span>{isActive ? "∧" : "∨"}</span>
       </div>
-
       {isActive && (
         <div className="faq-answer">
           <p>{answer}</p>
@@ -65,23 +63,22 @@ function FAQItem({ question, answer, isActive, onClick }) {
   );
 }
 
-// --- HOME PAGE ---
+/* ================= HOME ================= */
 export default function Home() {
   const navigate = useNavigate();
+
   const typesRef = useRef(null);
+  const aboutRef = useRef(null);
+  const helpRef = useRef(null);
 
   const [selectedLang, setSelectedLang] = useState(LANGUAGES[0]);
   const [activeType, setActiveType] = useState(QUESTION_TYPES[0]);
   const [activeFAQ, setActiveFAQ] = useState(null);
 
-  // ❌ Poll preview removed
   const PREVIEW_CONTENT = {
     "Fill in the blank": (
       <div className="fib-preview">
-        <h3 className="preview-question">
-          Fill the missing code for {selectedLang.name}:
-        </h3>
-
+        <h3>Fill the missing code for {selectedLang.name}:</h3>
         <div className="fib-box">
           <span className="fib-text">
             {selectedLang.key === "html" && <>Complete the tag: &lt;img <span className="blank">______</span> /&gt;</>}
@@ -91,8 +88,7 @@ export default function Home() {
             {selectedLang.key === "java" && <>System.out.println(<span className="blank">______</span>);</>}
             {selectedLang.key === "c" && <>printf(<span className="blank">______</span>);</>}
           </span>
-
-          <input type="text" className="fib-input" placeholder="Your answer..." readOnly />
+          <input className="fib-input" placeholder="Your answer..." readOnly />
         </div>
       </div>
     ),
@@ -106,79 +102,71 @@ export default function Home() {
     ),
 
     "Open ended": (
-      <textarea className="open-ended-box" placeholder="Type your answer..." readOnly></textarea>
-    ),
-  };
-
-  const handleLanguageClick = (lang) => {
-    setSelectedLang(lang);
-    setTimeout(() => {
-      typesRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
-
-  const handleFAQClick = (index) => {
-    setActiveFAQ(index === activeFAQ ? null : index);
+      <textarea className="open-ended-box" placeholder="Type your answer..." readOnly />
+    )
   };
 
   return (
     <div className="home-root">
 
-      {/* ⭐ NAVBAR */}
+      {/* ================= NAVBAR ================= */}
       <nav className="navbar">
-        <div className="nav-left">
-          <h2 className="nav-logo" onClick={() => navigate("/")}>Coding Quiz Hub</h2>
-        </div>
+        <h2 className="nav-logo" onClick={() => navigate("/")}>
+         
+        </h2>
 
         <div className="nav-right">
-          <button className="nav-link">About</button>
-          <button className="nav-link">Contact</button>
-          <button className="nav-link">Help</button>
+          <button className="nav-link" onClick={() => aboutRef.current.scrollIntoView({ behavior: "smooth" })}>
+            About
+          </button>
+          <button className="nav-link" onClick={() => helpRef.current.scrollIntoView({ behavior: "smooth" })}>
+            Help
+          </button>
 
+          {/* ✅ FIXED */}
           <button
             className="nav-link login-btn"
-            onClick={() => navigate("/first", { state: { showSignUp: false } })}
+            onClick={() => navigate("/first", { state: { showSignUp: true } })}
           >
             Sign Up
           </button>
 
+          {/* ✅ FIXED */}
           <button
             className="nav-link signin-btn"
-            onClick={() => navigate("/first", { state: { showSignUp: true } })}
+            onClick={() => navigate("/first", { state: { showSignUp: false } })}
           >
             Login
           </button>
         </div>
       </nav>
 
-      {/* ⭐ MAIN CONTENT */}
+      {/* ================= MAIN ================= */}
       <div className="container">
-
-        {/* HEADER */}
         <header className="header">
           <h1 className="title">Coding Quiz Hub</h1>
           <p className="subtitle">Test your coding knowledge across 6 languages</p>
         </header>
 
-        {/* LANGUAGES */}
         <div className="lang-grid">
-          {LANGUAGES.map((lang) => (
+          {LANGUAGES.map(lang => (
             <div
               key={lang.key}
               className={`lang-card ${selectedLang.key === lang.key ? "lang-card--active" : ""}`}
-              onClick={() => handleLanguageClick(lang)}
+              onClick={() => {
+                setSelectedLang(lang);
+                setTimeout(() => typesRef.current.scrollIntoView({ behavior: "smooth" }), 100);
+              }}
             >
               {lang.name}
             </div>
           ))}
         </div>
 
-        {/* QUESTION TYPES */}
-        <section className="question-types-section" ref={typesRef}>
+        <section ref={typesRef} className="question-types-section">
           <h2 className="types-title">Choose Your Question Type</h2>
-
           <div className="types-grid">
-            {QUESTION_TYPES.map((type) => (
+            {QUESTION_TYPES.map(type => (
               <button
                 key={type}
                 className={`type-btn ${activeType === type ? "active" : ""}`}
@@ -189,11 +177,6 @@ export default function Home() {
             ))}
           </div>
 
-          <p className="types-description">
-            Choose the type of question you want to practice or create.
-          </p>
-
-          {/* Preview Window */}
           <div className="preview-wrap">
             <div className="preview-card">
               <div className="preview-topbar">
@@ -206,81 +189,61 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="faq-section">
-          <h2 className="faq-title">FAQs</h2>
-          <div className="faq-list">
-            {FAQ_DATA.map((faq, index) => (
-              <FAQItem
-                key={index}
-                question={faq.question}
-                answer={faq.answer}
-                isActive={activeFAQ === index}
-                onClick={() => handleFAQClick(index)}
-              />
-            ))}
+        <section ref={aboutRef} className="about-section">
+          <h2 className="section-title">About Coding Quiz Hub</h2>
+          <div className="about-grid">
+            <div className="about-card"><h3>🚀 Learn by Practice</h3></div>
+            <div className="about-card"><h3>🧠 Smart Evaluation</h3></div>
+            <div className="about-card"><h3>🎯 For Everyone</h3></div>
           </div>
         </section>
 
+        <section ref={helpRef} className="help-section">
+          <h2 className="section-title">Need Help?</h2>
+          <div className="help-grid">
+            <div className="help-card"><h3>📘 Join Quiz</h3></div>
+            <div className="help-card"><h3>📝 Create Quiz</h3></div>
+            <div className="help-card"><h3>📊 Results</h3></div>
+          </div>
+        </section>
+
+        <section className="faq-section">
+          <h2 className="faq-title">FAQs</h2>
+          {FAQ_DATA.map((faq, i) => (
+            <FAQItem
+              key={i}
+              {...faq}
+              isActive={activeFAQ === i}
+              onClick={() => setActiveFAQ(activeFAQ === i ? null : i)}
+            />
+          ))}
+        </section>
       </div>
 
-      {/* ⭐ FOOTER */}
-      <footer className="mega-footer">
-        <div className="footer-top">
+      <footer className="footer">
+  <div className="footer-container">
+    <div className="footer-brand">
+      <h3>Coding Quiz Hub</h3>
+      <p>Practice • Create • Evaluate</p>
+    </div>
 
-          <div className="footer-logo">
-            <h2>Coding Quiz Hub</h2>
-            <p>Practice • Learn • Improve</p>
-          </div>
+    <div className="footer-links">
+      <span onClick={() => aboutRef.current.scrollIntoView({ behavior: "smooth" })}>
+        About
+      </span>
+      <span onClick={() => helpRef.current.scrollIntoView({ behavior: "smooth" })}>
+        Help
+      </span>
+      <span onClick={() => navigate("/first")}>
+        Login
+      </span>
+    </div>
+  </div>
 
-          <div className="footer-col">
-            <h4>Resources</h4>
-            <ul>
-              <li>Quiz Blog</li>
-              <li>Coding Guides</li>
-              <li>Learning Paths</li>
-              <li>Test Prep</li>
-              <li>Interview Prep</li>
-            </ul>
-          </div>
-
-          <div className="footer-col">
-            <h4>Support</h4>
-            <ul>
-              <li>Help Center</li>
-              <li>Contact Us</li>
-              <li>Report Issue</li>
-              <li>FAQ</li>
-            </ul>
-          </div>
-
-          <div className="footer-col">
-            <h4>Company</h4>
-            <ul>
-              <li>About Us</li>
-              <li>Careers</li>
-              <li>Community</li>
-              <li>Terms of Service</li>
-              <li>Privacy Policy</li>
-            </ul>
-          </div>
-
-          <div className="footer-col">
-            <h4>More</h4>
-            <ul>
-              <li>Accessibility</li>
-              <li>Inclusion</li>
-              <li>AI Toolkit</li>
-              <li>Sitemap</li>
-            </ul>
-          </div>
-
-        </div>
-
-        <div className="footer-bottom">
-          <p>© 2025 Coding Quiz Hub • All Rights Reserved</p>
-        </div>
-      </footer>
+  <div className="footer-bottom">
+    © 2025 Coding Quiz Hub • All Rights Reserved
+  </div>
+</footer>
 
     </div>
   );

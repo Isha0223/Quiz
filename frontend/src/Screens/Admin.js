@@ -1,55 +1,26 @@
-import "./Admin.css";
+import React from "react";
 import { useNavigate } from "react-router-dom";
+import './Admin.css';
 
-export default function Admin() {
+export default function AdminDashboard() {
   const navigate = useNavigate();
 
-  const languages = ["HTML", "CSS", "JavaScript", "Python", "C", "Java"];
-  const types = ["MCQ", "Fill in the Blank", "Open Ended"];
-
   return (
-    <div className="admin-container">
-      <h1 className="admin-title">Admin Dashboard</h1>
+    <div className="admin">
+      <h2>Welcome, Admin 👋</h2>
+      <p>You can manage all quiz content from here.</p>
 
-      <div className="admin-card">
-        <h2>Welcome, Admin 👋</h2>
-        <p>You can manage all quiz content from here.</p>
+      <button onClick={() => navigate("/admin/add")}>
+        ➕ Add Questions
+      </button>
 
-        <h3>Select Language</h3>
-        <div className="grid-box">
-          {languages.map((lang) => (
-            <button className="grid-btn" key={lang}>
-              {lang}
-            </button>
-          ))}
-        </div>
+      <button onClick={() => navigate("/admin/view")}>
+        📄 View All Questions
+      </button>
 
-        <h3>Select Question Type</h3>
-        <div className="grid-box">
-          {types.map((t) => (
-            <button className="grid-btn" key={t}>
-              {t}
-            </button>
-          ))}
-        </div>
-
-        <div className="admin-buttons">
-          <button onClick={() => navigate("/AddQuestions")}>➕ Add Questions</button>
-          <button onClick={() => navigate("/AllQuestions")}>📄 View All Questions</button>
-
-          {/* Removed Switch to User Mode */}
-          
-          <button
-            className="logout-btn"
-            onClick={() => {
-              alert("Logged out successfully!");
-              navigate("/");
-            }}
-          >
-            🚪 Logout
-          </button>
-        </div>
-      </div>
+      <button onClick={() => navigate("/")}>
+        🚪 Logout
+      </button>
     </div>
   );
 }

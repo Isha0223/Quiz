@@ -1,29 +1,50 @@
-import express from "express";
-import Question from "../models/Question.js";
-
+const express = require("express");
+const fs = require("fs");
+const path = require("path");
 const router = express.Router();
 
-// Add question
-router.post("/add-question", async (req, res) => {
-  try {
-    const q = new Question(req.body);
-    await q.save();
-    res.json(q);
-  } catch (err) {
-    res.status(500).json({ error: "Failed to add question" });
-  }
+const filePath = path.join(__dirname, "../data/questions.json");
+
+// Helper functions
+const readQuestions = () => {
+  const data = fs.readFileSync(filePath, "utf8");
+  return JSON.parse(data);
+};
+
+const writeQuestions = (data) => {
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+};
+
+/* ---------------- ADD QUESTION ---------------- */
+router.post("/add-question", (req, res) => {
+  const questions = readQuestions();
+
+  const newQuestion = {
+    _id: Date.now().toString(),   // unique id
+    ...req.body,
+  };
+
+  questions.push(newQuestion);
+  writeQuestions(questions);
+
+  res.status(201).json(newQuestion);
 });
 
-// Get all
-router.get("/questions", async (req, res) => {
-  const q = await Question.find();
-  res.json(q);
+/* ---------------- GET ALL QUESTIONS ---------------- */
+router.get("/questions", (req, res) => {
+  const questions = readQuestions();
+  res.json(questions);
 });
 
-// Delete
-router.delete("/delete/:id", async (req, res) => {
-  await Question.findByIdAndDelete(req.params.id);
-  res.json({ message: "Deleted" });
+/* ---------------- DELETE QUESTION ---------------- */
+router.delete("/delete/:id", (req, res) => {
+  const { id } = req.params;
+  let questions = readQuestions();
+
+  questions = questions.filter((q) => q._id !== id);
+  writeQuestions(questions);
+
+  res.json({ message: "Question deleted" });
 });
 
-export default router;
+module.exports = router;
